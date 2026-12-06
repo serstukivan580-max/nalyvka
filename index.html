@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наливка від внука Януковича</title>
+<meta name="description" content="Домашня вишнева наливка від внука Януковича. 1 л, 40%. Акція 3 + 1: четверта пляшка в подарунок.">
+<meta name="theme-color" content="#3a0b10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Наливка від внука Януковича">
+<meta property="og:description" content="1 л, 40%. Купуєш три — четверта в подарунок.">
+<meta property="og:image" content="https://serstukivan580-max.github.io/nalyvka/media/pourshot.jpg">
+<meta property="og:url" content="https://serstukivan580-max.github.io/nalyvka/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a0c16'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-size='20' fill='%23f2e9da'%3EН%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/pour-first-m.jpg" media="(max-width:700px)">
+<link rel="preload" as="image" href="media/pour-first.jpg" media="(min-width:701px)">
+<style>
+/* Три кольори: молочний (фон фото), винно-червоний, чорний для тексту. Сірого немає. */
+:root{
+  --milk:#f2e9da;
+  --wine:#7a0c16;
+  --wine-hi:#960f1c;
+  --ink:#140a0b;
+  --serif:"Playfair Display", Georgia, serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pad:clamp(20px,4.5vw,64px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,a,.btn{touch-action:manipulation}
+body{margin:0;background:var(--milk);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-variant-numeric:lining-nums}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--wine);color:var(--milk);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{width:100%;max-width:1360px;margin:0 auto;padding:0 var(--pad)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--wine);color:var(--milk);font:700 15px/1 var(--sans);letter-spacing:.04em;text-decoration:none;border:1.5px solid var(--wine);cursor:pointer;transition:transform .2s var(--ease),background-color .2s,color .2s}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);background:var(--wine-hi);border-color:var(--wine-hi)}}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--wine)}
+@media (hover:hover){.btn.line:hover{background:var(--wine);color:var(--milk)}}
+.arrow{width:34px;height:1.5px;background:currentColor;position:relative;transition:width .25s var(--ease)}
+.arrow::after{content:"";position:absolute;right:0;top:-4px;width:9px;height:9px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
+.btn:hover .arrow{width:42px}
+
+/* шапка: світлий текст над відео, молочна смуга далі */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .3s;padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.top .mark{font:600 20px/1 var(--serif);letter-spacing:.16em;color:var(--milk);text-decoration:none;padding:12px 0;transition:color .3s}
+.top .btn{min-height:44px;padding:0 22px;font-size:13px}
+.top.solid{background:var(--milk)}
+.top.solid .mark{color:var(--wine)}
+
+/* 1. HERO — відео: пробка вилітає, наливка заливає екран. Керується скролом. */
+.hero{position:relative;height:260vh;background:#3a0b10}
+.hero .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--p:0}
+.hero video,.hero .poster,.hero .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(0deg,rgba(20,10,11,.75),rgba(20,10,11,0));pointer-events:none;opacity:clamp(0,1 - var(--p) * 6,1)}
+.hero h1{position:absolute;left:0;right:0;bottom:calc(clamp(36px,7vh,72px) + env(safe-area-inset-bottom));margin:0;text-align:center;color:var(--milk);
+  opacity:clamp(0,1 - var(--p) * 6,1);transform:translateY(calc(var(--p) * -120px))}
+.hero h1 .word{display:block;font:500 clamp(84px,13vw,210px)/.85 var(--serif);letter-spacing:-.02em}
+.hero h1 .sub{display:block;font:italic 400 clamp(26px,3vw,46px)/1.1 var(--serif);margin-top:12px}
+
+/* 2. ПЛЯШКА З ПІДПИСАМИ — наїжджає на залиту наливкою картинку */
+.bottle{position:relative;z-index:2;margin-top:-35vh;background:var(--milk);border-radius:40px 40px 0 0;padding:clamp(90px,12vh,130px) 0 clamp(60px,8vh,90px)}
+.bottle h2{text-align:center;font:italic 400 clamp(48px,6vw,96px)/1 var(--serif);color:var(--wine);margin:0 0 clamp(24px,4vh,48px)}
+.spec{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(12px,2vw,32px)}
+.spec picture{display:block}
+.spec picture img{height:min(72vh,720px);width:auto;max-width:none}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(36px,7vh,72px)}
+.notes li{position:relative;display:flex;flex-direction:column}
+.notes.left li{align-items:flex-end;text-align:right;padding-right:clamp(70px,8vw,130px)}
+.notes.right li{align-items:flex-start;padding-left:clamp(70px,8vw,130px)}
+.notes li::before{content:"";position:absolute;top:24px;width:clamp(56px,7vw,114px);height:1px;background:var(--wine)}
+.notes li::after{content:"";position:absolute;top:20px;width:9px;height:9px;border-radius:50%;background:var(--wine)}
+.notes.left li::before{right:0}.notes.left li::after{right:-4px}
+.notes.right li::before{left:0}.notes.right li::after{left:-4px}
+.notes b{font:500 clamp(40px,3.8vw,60px)/1 var(--sans);letter-spacing:-.04em;color:var(--ink)}
+.notes h3{margin:0;font:500 clamp(32px,2.8vw,44px)/1.1 var(--serif);color:var(--ink)}
+.notes span,.notes p{margin:8px 0 0;font:700 12px/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--wine)}
+
+/* 3. КУПИТИ — молочний, фото з келихом */
+.buy{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+.buy picture{position:absolute;inset:0;z-index:-1}
+.buy picture img{width:100%;height:100%;object-fit:cover;object-position:78% 50%}
+.buy .wrap{flex:1;display:flex;align-items:center;padding-top:110px;padding-bottom:60px}
+.buy-copy{max-width:520px}
+.eyebrow{font:700 12px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--wine);margin:0 0 22px}
+.buy h2{font:400 clamp(52px,6vw,96px)/.95 var(--serif);margin:0 0 26px;color:var(--ink)}
+.buy h2 em{color:var(--wine)}
+.price{display:flex;align-items:baseline;gap:14px;margin:0 0 34px}
+.price b{font:800 clamp(38px,3.4vw,52px)/1 var(--sans);letter-spacing:-.03em;color:var(--wine)}
+.price span{font-weight:600}
+.promo{display:flex;align-items:center;gap:22px;background:var(--wine);color:var(--milk);border-radius:22px;padding:22px 26px;margin:0 0 30px;max-width:440px}
+.promo b{font:500 56px/.9 var(--sans);letter-spacing:-.04em;flex:none}
+.promo p{margin:0;font:600 16px/1.35 var(--sans)}
+.promo p small{display:block;font:italic 400 15px/1.3 var(--serif);margin-top:4px}
+.buy .actions{display:flex;flex-wrap:wrap;gap:12px}
+.foot{position:relative;z-index:1}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:calc(22px + env(safe-area-inset-bottom));border-top:1px solid var(--wine);font-size:13px;font-weight:600;color:var(--wine);flex-wrap:wrap}
+.foot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.foot a:hover{text-decoration:underline}
+
+/* ПОПАП */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:760px;max-width:calc(100vw - 32px)}
+dialog::backdrop{background:rgba(20,10,11,.6)}
+dialog[open]{animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}}
+.sheet{background:var(--milk);border-radius:28px;display:grid;grid-template-columns:.85fr 1fr;overflow:hidden;position:relative}
+.sheet .shot{background:var(--milk);display:flex;align-items:flex-end;justify-content:center;padding-top:20px}
+.sheet .shot img{width:100%;height:auto}
+.sheet .body{padding:40px 36px 34px 8px;display:flex;flex-direction:column}
+.close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;display:grid;place-items:center;transition:background-color .2s,color .2s}
+.close:hover{background:var(--wine);color:var(--milk)}
+.sheet h2{margin:0 48px 6px 0;font:400 34px/1.05 var(--serif)}
+.sheet h2 em{color:var(--wine)}
+.sheet .meta{margin:0 0 24px;font:700 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--wine)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid var(--wine)}
+.row[hidden]{display:none}
+.row span{font-weight:600}
+.row strong{font:800 20px/1 var(--sans)}
+.qty{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:999px}
+.qty button{width:46px;height:46px;border:0;background:transparent;color:var(--ink);font:500 22px/1 var(--sans);cursor:pointer;border-radius:50%;transition:background-color .2s,color .2s}
+.qty button:hover{background:var(--wine);color:var(--milk)}
+.qty button:disabled{opacity:.3;cursor:default;background:transparent;color:var(--ink)}
+.qty output{min-width:34px;text-align:center;font:800 18px/1 var(--sans)}
+.gift span,.gift strong{color:var(--wine)}
+.total strong{font-size:30px;color:var(--wine)}
+.sheet .btn{width:100%;margin-top:auto}
+.sheet .row.total{margin-bottom:22px}
+.note{margin:12px 0 0;font-size:13px;font-weight:600;text-align:center;color:var(--wine)}
+.note[hidden]{display:none}
+
+/* ТЕЛЕФОН І ПЛАНШЕТ */
+@media (max-width:900px){
+  /* та сама композиція, що на ноутбуці: пляшка по центру, виноски зліва й справа — лише менша */
+  .spec{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(2px,1.5vw,16px)}
+  .spec picture img{height:min(62svh,560px);width:clamp(118px,33vw,300px);object-fit:cover}
+  .notes{gap:clamp(30px,6svh,60px);--b:clamp(26px,7.4vw,46px)}
+  .notes.right{--b:calc(clamp(19px,5.6vw,36px) * 1.1)}
+  .notes.left li{padding-right:clamp(26px,7vw,64px)}
+  .notes.right li{padding-left:clamp(26px,7vw,64px)}
+  .notes li::before{top:calc(var(--b) / 2);width:clamp(18px,5vw,50px)}
+  .notes li::after{top:calc(var(--b) / 2 - 3.5px);width:8px;height:8px}
+  .notes.left li::after{right:-3px}.notes.right li::after{left:-3px}
+  .notes b{font-size:var(--b)}
+  .notes h3{font-size:clamp(19px,5.6vw,36px)}
+  .notes span,.notes p{font-size:clamp(9px,2.5vw,11px);letter-spacing:.08em;margin-top:6px}
+  .buy{background:var(--milk)}
+  .buy picture{position:relative;height:56svh}
+  .buy picture img{object-position:86% 50%}
+  .buy .wrap{padding-top:8px}
+  .buy-copy{max-width:none}
+  /* попап як на ноутбуці: пляшка зліва, замовлення справа */
+  .sheet{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
+  .sheet .shot{padding-top:0;align-items:center}
+  .sheet .shot img{height:100%;max-height:420px;object-fit:cover}
+  .sheet .body{padding:30px 22px 24px 4px}
+}
+@media (max-width:640px){
+  .top .wrap{height:60px}
+  .top .btn{min-height:42px;padding:0 20px}
+  .hero{height:230vh}
+  .hero h1 .word{font-size:21vw}
+  .hero h1 .sub{font-size:24px;margin-top:10px}
+  .bottle h2{font-size:44px}
+  .buy h2{font-size:52px}
+  .price b{font-size:36px}
+  .foot .wrap{flex-direction:column;align-items:flex-start;gap:0}
+  dialog{max-width:calc(100vw - 24px)}
+  .sheet{border-radius:22px}
+  .sheet .body{padding:22px 14px 18px 0}
+  .sheet h2{font-size:21px;margin-right:40px}
+  .sheet .meta{margin-bottom:12px;font-size:10px}
+  .row{padding:10px 0}
+  .row span{font-size:13px}
+  .row strong{font-size:15px}
+  .total strong{font-size:21px}
+  .qty button{width:36px;height:36px;font-size:19px}
+  .qty output{min-width:24px;font-size:15px}
+  .sheet .btn{min-height:48px;padding:0 12px;font-size:13px;letter-spacing:.02em}
+  .note{font-size:12px}
+  .close{top:10px;right:10px;width:40px;height:40px}
+  .bottle{border-radius:28px 28px 0 0}
+  .buy .actions .btn{width:100%}
+  .promo{padding:18px 20px;gap:16px}
+  .promo b{font-size:46px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero{height:100svh}
+  .hero video{display:none}
+  .bottle{margin-top:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">До змісту</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="mark" href="#main">НАЛИВКА</a>
+    <button class="btn" type="button" data-buy>Купити</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Головний екран: відео відкривання пляшки, гортаєш — пробка вилітає й наливка заливає екран -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="stage">
+      <picture class="poster" aria-hidden="true">
+        <source media="(max-width:700px)" srcset="media/pour-first-m.jpg">
+        <img src="media/pour-first.jpg" alt="" fetchpriority="high">
+      </picture>
+      <video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <script>(function(v){var m=matchMedia('(max-width:700px)').matches;v.poster=m?'media/pour-first-m.jpg':'media/pour-first.jpg';v.src=m?'media/pour-m.mp4':'media/pour.mp4'})(document.currentScript.previousElementSibling)</script>
+      <div class="shade"></div>
+      <h1 id="hero-title"><span class="word">Наливка</span><span class="sub">від внука Януковича</span></h1>
+    </div>
+  </section>
+
+  <!-- 2. Пляшка з підписами -->
+  <section class="bottle" id="bottle" aria-labelledby="bottle-title">
+    <div class="wrap">
+      <h2 id="bottle-title">Що в пляшці</h2>
+      <div class="spec">
+        <ul class="notes left">
+          <li><b>40%</b><span>Міцність</span></li>
+          <li><b>1 л</b><span>Об'єм</span></li>
+          <li><b>20 л</b><span>Перша партія</span></li>
+        </ul>
+        <picture>
+          <source srcset="media/packshot-m.webp 800w, media/packshot.webp 1200w" sizes="(max-width:900px) 60vw, 540px" type="image/webp">
+          <img src="media/packshot.jpg" srcset="media/packshot-m.jpg 800w, media/packshot.jpg 1200w" sizes="(max-width:900px) 60vw, 540px" alt="Пляшка вишневої наливки з бугельною кришкою та етикеткою «Наливка від внука Януковича»" width="1200" height="1607" loading="lazy">
+        </picture>
+        <ul class="notes right">
+          <li><h3>Вишня</h3><p>Цілі ягоди прямо в пляшці</p></li>
+          <li><h3>Цукор</h3><p>Щоб вишня звучала</p></li>
+          <li><h3>Горілка</h3><p>Міцна основа на 40%</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Купити -->
+  <section class="buy" id="buy" aria-labelledby="buy-title">
+    <picture>
+      <source srcset="media/pourshot-m.webp 1100w, media/pourshot.webp 2200w" sizes="100vw" type="image/webp">
+      <img src="media/pourshot.jpg" srcset="media/pourshot-m.jpg 1100w, media/pourshot.jpg 2200w" sizes="100vw" alt="Наливку наливають з пляшки в келих" width="2200" height="1228" loading="lazy">
+    </picture>
+    <div class="wrap">
+      <div class="buy-copy">
+        <p class="eyebrow">Перша партія</p>
+        <h2 id="buy-title">Купити <em>наливку</em></h2>
+        <div class="price"><b>1 200 ₴</b><span>за пляшку 1 л</span></div>
+        <div class="promo">
+          <b>3+1</b>
+          <p>Купуєш три — четверта в подарунок<small>акція на першу партію</small></p>
+        </div>
+        <div class="actions">
+          <button class="btn" type="button" data-buy>Купити наливку <span class="arrow" aria-hidden="true"></span></button>
+          <a class="btn line" href="https://www.instagram.com/vnuk_yanukevicha/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+    <footer class="foot">
+      <div class="wrap">
+        <span>18+ · Надмірне вживання алкоголю шкодить вашому здоров'ю</span>
+        <a href="https://www.instagram.com/vnuk_yanukevicha/" target="_blank" rel="noopener">@vnuk_yanukevicha</a>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<!-- Попап покупки -->
+<dialog id="cart" aria-labelledby="cart-title">
+  <div class="sheet">
+    <div class="shot"><img src="media/packshot-m.jpg" alt="" width="1200" height="1607" loading="lazy"></div>
+    <div class="body">
+      <button class="close" type="button" aria-label="Закрити" data-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="cart-title">Наливка <em>від внука Януковича</em></h2>
+      <p class="meta">1 л · 40%</p>
+      <div class="row"><span>Ціна за пляшку</span><strong>1 200 ₴</strong></div>
+      <div class="row">
+        <span id="qty-label">Пляшок</span>
+        <div class="qty" role="group" aria-labelledby="qty-label">
+          <button type="button" data-step="-1" aria-label="Менше на одну">−</button>
+          <output id="qty" aria-live="polite">1</output>
+          <button type="button" data-step="1" aria-label="Додати ще одну">+</button>
+        </div>
+      </div>
+      <div class="row gift" id="gift-row" hidden><span>У подарунок</span><strong id="gift">+1 пляшка</strong></div>
+      <div class="row total"><span>Разом</span><strong id="total" aria-live="polite">1 200 ₴</strong></div>
+      <a class="btn" id="order" href="https://ig.me/m/vnuk_yanukevicha" target="_blank" rel="noopener">Замовити в Instagram</a>
+      <p class="note" id="note" role="status" hidden></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const PRICE = 1200;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = n => n.toLocaleString('uk-UA').replace(/\s/g, ' ') + ' ₴';
+
+  const hero = document.querySelector('.hero');
+  const stage = hero.querySelector('.stage');
+  const v = hero.querySelector('video');
+
+  /* шапка стає молочною, коли друга секція доїжджає до верху */
+  const top = document.getElementById('top');
+  const bottle = document.getElementById('bottle');
+  const onScroll = () => top.classList.toggle('solid', bottle.getBoundingClientRect().top < 72);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* відео на головному екрані керується скролом */
+  if (!reduce) {
+    let dur = 0, cur = 0;
+    const prime = () => { dur = v.duration || 0; };
+    v.addEventListener('loadedmetadata', prime); if (v.readyState >= 1) prime();
+    addEventListener('touchstart', () => v.play().then(() => v.pause()).catch(() => {}), {once:true, passive:true});
+    let live = true;
+    new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; if (live && !was) requestAnimationFrame(tick); }).observe(hero);
+    const tick = () => {
+      if (!live) return;
+      const total = hero.offsetHeight - innerHeight;
+      const p = Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / total));
+      stage.style.setProperty('--p', p.toFixed(4));
+      if (dur) {
+        const target = Math.min(p / .8, 1) * (dur - .04);
+        cur += (target - cur) * .18;
+        if (Math.abs(target - cur) < .002) cur = target;
+        if (Math.abs(v.currentTime - cur) > .015 && !v.seeking) v.currentTime = cur;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /* попап */
+  const dlg = document.getElementById('cart');
+  const qtyEl = document.getElementById('qty'), totalEl = document.getElementById('total');
+  const giftRow = document.getElementById('gift-row'), giftEl = document.getElementById('gift');
+  const minus = dlg.querySelector('[data-step="-1"]'), note = document.getElementById('note');
+  let qty = 1;
+  const render = () => {
+    const free = Math.floor(qty / 3);
+    qtyEl.textContent = qty;
+    totalEl.textContent = money(qty * PRICE);
+    giftRow.hidden = free === 0;
+    giftEl.textContent = '+' + free + (free === 1 ? ' пляшка' : free < 5 ? ' пляшки' : ' пляшок');
+    minus.disabled = qty <= 1;
+  };
+  document.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => { note.hidden = true; render(); dlg.showModal(); }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => {
+    qty = Math.min(30, Math.max(1, qty + +b.dataset.step)); render();
+  }));
+  /* посилання саме відкриває Direct (window.open після await блокує iPhone); текст копіюємо паралельно */
+  document.getElementById('order').addEventListener('click', () => {
+    const free = Math.floor(qty / 3);
+    const text = `Привіт! Хочу замовити наливку: ${qty} шт. × 1 л` + (free ? ` + ${free} у подарунок (акція 3+1)` : '') + `. Разом ${money(qty * PRICE)}.`;
+    note.hidden = false;
+    note.textContent = text;
+    try {
+      navigator.clipboard.writeText(text).then(() => { note.textContent = 'Текст замовлення скопійовано. Встав його в Direct і надішли.'; }, () => {});
+    } catch (_) {}
+  });
+})();
+</script>
+</body>
+</html>
