@@ -15,9 +15,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a0c16'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-size='20' fill='%23f2e9da'%3EН%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="media/pour-first-m.jpg" media="(max-width:700px)">
-<link rel="preload" as="image" href="media/pour-first.jpg" media="(min-width:701px)">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap"></noscript>
+<link rel="preload" as="image" href="media/pour-first-m.webp" type="image/webp" media="(max-width:700px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/pour-first.webp" type="image/webp" media="(min-width:701px)" fetchpriority="high">
 <style>
 /* Три цвета первого сайта: молочный, винно-красный, чёрный. */
 :root{
@@ -75,8 +76,8 @@ a{color:inherit}
 .hero h1 .word{position:absolute;left:var(--ax,50%);top:var(--ty,45%);translate:calc(-50% + var(--mx,0) * -14px) calc(-52% + var(--my,0) * -8px);
   font:400 var(--fs,160px)/1 var(--script);color:var(--wine);white-space:nowrap;padding:0 .2em;
   text-shadow:0 .04em .02em rgba(122,12,22,.18),0 .18em .35em rgba(20,10,11,.22);
-  opacity:clamp(0,1 - var(--p) * 8,1);animation:write 2.1s cubic-bezier(.5,.1,.2,1) .25s both}
-@keyframes write{from{clip-path:inset(-20% 100% -20% 0);opacity:.2}to{clip-path:inset(-20% 0 -20% 0)}}
+  opacity:clamp(0,1 - var(--p) * 8,1);animation:write 1.8s var(--ease) .2s both}
+@keyframes write{from{opacity:0;transform:translateY(.12em) scale(.96)}}
 .hero .seq{position:absolute;inset:0;width:100%;height:100%;display:none}
 .seq-on .hero .seq{display:block}.seq-on .hero video{display:none}
 .hero .sub-m{display:none}
@@ -359,13 +360,15 @@ form .btn{align-self:flex-start;margin-top:6px}
   <section class="hero" aria-labelledby="hero-title">
     <div class="stage">
       <picture class="poster" aria-hidden="true">
+        <source media="(max-width:700px)" srcset="media/pour-first-m.webp" type="image/webp">
         <source media="(max-width:700px)" srcset="media/pour-first-m.jpg">
-        <img src="media/pour-first.jpg" alt="" fetchpriority="high">
+        <source srcset="media/pour-first.webp" type="image/webp">
+        <img src="media/pour-first.jpg" alt="" width="1280" height="720" fetchpriority="high">
       </picture>
       <video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
       <canvas class="seq" aria-hidden="true"></canvas>
       <!-- телефон и планшет: кадры на canvas вместо перемотки видео (перемотка на телефонах лагает) -->
-      <script>(function(v){var m=matchMedia('(max-width:700px)').matches,t=matchMedia('(pointer:coarse)').matches;document.documentElement.classList.toggle('seq-on',m);if(!m){v.poster='media/pour-first.jpg';v.src='media/pour.mp4'}})(document.currentScript.previousElementSibling.previousElementSibling)</script>
+      <script>(function(v){var m=matchMedia('(max-width:700px)').matches,t=matchMedia('(pointer:coarse)').matches;document.documentElement.classList.toggle('seq-on',m);if(!m){v.preload='none'}})(document.currentScript.previousElementSibling.previousElementSibling)</script>
       <div class="shade-top"></div>
       <div class="glow" aria-hidden="true"></div>
       <h1 id="hero-title"><span class="word" aria-hidden="true">Наливка</span><span class="sr">Януковская наливка от внука Януковича</span></h1>
@@ -391,8 +394,8 @@ form .btn{align-self:flex-start;margin-top:6px}
           <li style="--d:.24s"><h3>Рубиновая</h3><p>Тёмно-красный цвет</p></li>
         </ul>
         <picture>
-          <source srcset="media/packshot-m.webp 760w, media/packshot.webp 1200w" sizes="(max-width:900px) 60vw, 560px" type="image/webp">
-          <img src="media/packshot.jpg" srcset="media/packshot-m.jpg 760w, media/packshot.jpg 1200w" sizes="(max-width:900px) 60vw, 560px" alt="Бутылка вишнёвой наливки с бугельной пробкой и чёрной этикеткой «Януковская наливка от внука Януковича»" width="1200" height="1600" loading="lazy">
+          <source srcset="media/packshot-m.webp 640w, media/packshot.webp 1000w" sizes="(max-width:900px) 60vw, 560px" type="image/webp">
+          <img src="media/packshot.jpg" srcset="media/packshot-m.jpg 640w, media/packshot.jpg 1000w" sizes="(max-width:900px) 60vw, 560px" alt="Бутылка вишнёвой наливки с бугельной пробкой и чёрной этикеткой «Януковская наливка от внука Януковича»" width="1000" height="1333" loading="lazy">
         </picture>
         <ul class="notes right">
           <li style="--d:.06s"><h3>Вишня</h3><p>Целые ягоды прямо в бутылке</p></li>
@@ -415,13 +418,13 @@ form .btn{align-self:flex-start;margin-top:6px}
     <div class="in-wrap">
       <h2 id="steps-title">Как мы её делаем</h2>
       <ol>
-        <li style="--i:0"><figure><picture><source srcset="media/step-1.webp" type="image/webp"><img src="media/step-1.jpg" alt="Спелая вишня в плетёной корзине" width="768" height="1024" loading="lazy"></picture></figure>
+        <li style="--i:0"><figure><picture><source srcset="media/step-1.webp" type="image/webp"><img src="media/step-1.jpg" alt="Спелая вишня в плетёной корзине" width="560" height="750" loading="lazy"></picture></figure>
           <div><span class="no">01</span><h3>Сбор</h3><p>Берём спелую тёмную вишню целиком, с косточкой.</p></div></li>
-        <li style="--i:1"><figure><picture><source srcset="media/step-2.webp" type="image/webp"><img src="media/step-2.jpg" alt="Банка с вишней, пересыпанной сахаром" width="768" height="1024" loading="lazy"></picture></figure>
+        <li style="--i:1"><figure><picture><source srcset="media/step-2.webp" type="image/webp"><img src="media/step-2.jpg" alt="Банка с вишней, пересыпанной сахаром" width="560" height="750" loading="lazy"></picture></figure>
           <div><span class="no">02</span><h3>Сахар</h3><p>Засыпаем вишню сахаром, и она сама пускает сок.</p></div></li>
-        <li style="--i:2"><figure><picture><source srcset="media/step-3.webp" type="image/webp"><img src="media/step-3.jpg" alt="Банки с наливкой на подоконнике в хате" width="768" height="1024" loading="lazy"></picture></figure>
+        <li style="--i:2"><figure><picture><source srcset="media/step-3.webp" type="image/webp"><img src="media/step-3.jpg" alt="Банки с наливкой на подоконнике в хате" width="560" height="750" loading="lazy"></picture></figure>
           <div><span class="no">03</span><h3>Настаивание</h3><p>Заливаем горилкой и держим на подоконнике, пока не потемнеет.</p></div></li>
-        <li style="--i:3"><figure><picture><source srcset="media/step-4.webp" type="image/webp"><img src="media/step-4.jpg" alt="Бутылка наливки на столе в хате" width="567" height="756" loading="lazy"></picture></figure>
+        <li style="--i:3"><figure><picture><source srcset="media/step-4.webp" type="image/webp"><img src="media/step-4.jpg" alt="Бутылка наливки на столе в хате" width="560" height="747" loading="lazy"></picture></figure>
           <div><span class="no">04</span><h3>Розлив</h3><p>Разливаем по литровым бутылкам вместе с ягодами.</p></div></li>
       </ol>
     </div>
@@ -441,14 +444,14 @@ form .btn{align-self:flex-start;margin-top:6px}
       <label class="opt on">
         <input type="radio" name="bottle" value="dark" checked>
         <span class="tick" aria-hidden="true"></span>
-        <span class="shot"><picture><source srcset="media/black.webp" type="image/webp"><img src="media/black.jpg" alt="" width="704" height="1480" loading="lazy"></picture></span>
+        <span class="shot"><picture><source srcset="media/black.webp" type="image/webp"><img src="media/black.jpg" alt="" width="480" height="1009" loading="lazy"></picture></span>
         <span class="name">Чёрная этикетка</span>
         <span class="price">1 л · 40% · 1 200 ₴</span>
       </label>
       <label class="opt">
         <input type="radio" name="bottle" value="light">
         <span class="tick" aria-hidden="true"></span>
-        <span class="shot"><picture><source srcset="media/light.webp" type="image/webp"><img src="media/light.jpg" alt="" width="704" height="1480" loading="lazy"></picture></span>
+        <span class="shot"><picture><source srcset="media/light.webp" type="image/webp"><img src="media/light.jpg" alt="" width="480" height="1009" loading="lazy"></picture></span>
         <span class="name">Светлая этикетка</span>
         <span class="price">1 л · 40% · 1 200 ₴</span>
       </label>
@@ -468,7 +471,7 @@ form .btn{align-self:flex-start;margin-top:6px}
       <div>
         <h2 id="order-title">Оформить заказ</h2>
         <div class="sum">
-          <div class="thumb"><img id="sum-img" src="media/black.jpg" alt="" width="704" height="1480"></div>
+          <div class="thumb"><img id="sum-img" src="media/black.webp" loading="lazy" alt="" width="480" height="1009"></div>
           <div>
             <p class="what" id="sum-name">Чёрная этикетка</p>
             <p class="meta">1 л · 40% · 1 200 ₴</p>
@@ -534,12 +537,24 @@ form .btn{align-self:flex-start;margin-top:6px}
   const bottle = document.getElementById('bottle');
   const chooseEl = document.getElementById('choose');
 
+  /* размеры блоков считаем один раз (и при изменении страницы), а не на каждом кадре — без принудительной перекомпоновки */
+  const G = { heroTop: 0, heroH: 1, bottle: 0, choose: 0 };
+  const absTop = (el) => el.getBoundingClientRect().top + scrollY;
+  function measure() {
+    G.heroTop = absTop(hero); G.heroH = hero.offsetHeight; G.bottle = absTop(bottle); G.choose = absTop(chooseEl);
+    pars.forEach((p) => { const sec = p.parentElement; p._top = absTop(sec); p._h = sec.offsetHeight; });
+    onScroll(); if (typeof par === 'function') par();
+  }
   /* шапка: молочная, когда второй блок доезжает до верха; кнопка прячется у выбора и формы */
+  let solid = null, away = null;
   const onScroll = () => {
-    top.classList.toggle('solid', bottle.getBoundingClientRect().top < 84);
-    topBtn.classList.toggle('away', chooseEl.getBoundingClientRect().top < innerHeight * .6);
+    const y = scrollY, s1 = G.bottle - y < 84, s2 = G.choose - y < innerHeight * .6;
+    if (s1 !== solid) top.classList.toggle('solid', solid = s1);
+    if (s2 !== away) topBtn.classList.toggle('away', away = s2);
   };
-  let hq = false; addEventListener('scroll', () => { if (!hq) { hq = true; requestAnimationFrame(() => { hq = false; onScroll(); }); } }, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  let hq = false; addEventListener('scroll', () => { if (!hq) { hq = true; requestAnimationFrame(() => { hq = false; onScroll(); }); } }, { passive: true });
+  const pars = [...document.querySelectorAll('.par')];
+  let par = null;
 
   /* название за бутылкой: координаты из кадра видео (object-fit: cover) */
   const mPhone = matchMedia('(max-width:700px)');
@@ -561,21 +576,27 @@ form .btn{align-self:flex-start;margin-top:6px}
     requestAnimationFrame(mouse);
   }
 
-  /* главный экран управляется скроллом: на компьютере — видео, на телефоне — кадры на canvas */
+  /* главный экран управляется скроллом: на компьютере — видео, на телефоне — кадры на canvas.
+     Тяжёлое (видео, кадры) начинает грузиться при первом движении посетителя — первый экран открывается быстро. */
   const seqOn = document.documentElement.classList.contains('seq-on');
-  const N = 84, frames = new Array(N);
-  let cv, ctx, drawn = -1;
+  const N = 72, frames = new Array(N);
+  let cv, ctx, drawn = -1, started = false;
+  const load = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { frames[i] = im; res(); }; im.onerror = res; im.src = 'media/f/' + String(i + 1).padStart(3, '0') + '.webp'; });
+  function startHeavy() {
+    if (started || reduce) return; started = true;
+    if (seqOn) {
+      (async () => {
+        await load(0); drawn = -1;
+        const order = []; for (let i = 6; i < N; i += 6) order.push(i); for (let i = 1; i < N; i++) if (i % 6) order.push(i);
+        for (let k = 0; k < order.length; k += 6) await Promise.all(order.slice(k, k + 6).map(load));
+      })();
+    } else { v.preload = 'auto'; v.src = 'media/pour.mp4'; v.load(); }
+  }
+  ['scroll', 'wheel', 'touchstart', 'pointerdown', 'pointermove', 'keydown'].forEach((ev) => addEventListener(ev, startHeavy, { once: true, passive: true }));
   if (seqOn) {
     cv = hero.querySelector('.seq'); ctx = cv.getContext('2d', { alpha: false });
     const size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(stage.clientWidth * r); cv.height = Math.round(stage.clientHeight * r); drawn = -1; };
     size(); addEventListener('resize', size);
-    const load = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { frames[i] = im; res(); }; im.onerror = res; im.src = 'media/f/' + String(i + 1).padStart(3, '0') + '.webp'; });
-    // сначала первый кадр и каждый 6-й, потом остальные — анимация работает почти сразу
-    (async () => {
-      await load(0); draw(0);
-      const order = []; for (let i = 6; i < N; i += 6) order.push(i); for (let i = 1; i < N; i++) if (i % 6) order.push(i);
-      for (let k = 0; k < order.length; k += 6) await Promise.all(order.slice(k, k + 6).map(load));
-    })();
   }
   function draw(i) {
     let j = i; while (j > 0 && !frames[j]) j--;
@@ -585,20 +606,15 @@ form .btn{align-self:flex-start;margin-top:6px}
   }
   if (!reduce) {
     let dur = 0, cur = 0, lastP = -1;
-    if (!seqOn) {
-      const prime = () => { dur = v.duration || 0; };
-      v.addEventListener('loadedmetadata', prime); if (v.readyState >= 1) prime();
-    }
+    if (!seqOn) { v.addEventListener('loadedmetadata', () => { dur = v.duration || 0; }); }
     let live = true;
     new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; if (live && !was) requestAnimationFrame(tick); }).observe(hero);
     const tick = () => {
       if (!live) return;
-      const total = hero.offsetHeight - innerHeight;
-      const p = clamp(-hero.getBoundingClientRect().top / total);
+      const p = clamp((scrollY - G.heroTop) / Math.max(1, G.heroH - innerHeight));
       if (Math.abs(p - lastP) > .0005) { stage.style.setProperty('--p', p.toFixed(4)); lastP = p; }
       const target = Math.min(p / .8, 1);
-      cur += (target - cur) * (seqOn ? .25 : .18);
-      if (Math.abs(target - cur) < .001) cur = target;
+      if (cur !== target) { cur += (target - cur) * (seqOn ? .25 : .18); if (Math.abs(target - cur) < .001) cur = target; }
       if (seqOn) draw(Math.round(cur * (N - 1)));
       else if (dur) { const t = cur * (dur - .04); if (Math.abs(v.currentTime - t) > .015 && !v.seeking) v.currentTime = t; }
       requestAnimationFrame(tick);
@@ -628,26 +644,29 @@ form .btn{align-self:flex-start;margin-top:6px}
   /* появление блоков + мягкий параллакс фонов */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
-  // параллакс фонов только на компьютере и только пока идёт скролл
-  const pars = [...document.querySelectorAll('.par')];
+  // параллакс фонов только на компьютере и только пока идёт скролл (по запомненным размерам)
   if (!reduce && !matchMedia('(max-width:640px)').matches) {
     let queued = false;
-    const par = () => {
+    par = () => {
       queued = false;
+      const y = scrollY, H = innerHeight;
       for (const p of pars) {
-        const b = p.parentElement.getBoundingClientRect();
-        if (b.bottom < 0 || b.top > innerHeight) continue;
-        p.style.setProperty('--p', ((b.top + b.height / 2 - innerHeight / 2) / innerHeight).toFixed(3));
+        const t = p._top - y;
+        if (t + p._h < 0 || t > H) continue;
+        p.style.setProperty('--p', ((t + p._h / 2 - H / 2) / H).toFixed(3));
       }
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(par); } }, { passive: true });
-    par();
   }
+  measure();
+  addEventListener('resize', measure); addEventListener('load', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+  if ('ResizeObserver' in window) { let rq = 0; new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(measure); }).observe(document.body); }
 
   /* выбор бутылки + количество + сумма */
   const PRICE = 1200, MAX = 20;
   const names = { dark: 'Чёрная этикетка', light: 'Светлая этикетка' };
-  const pics = { dark: 'media/black.jpg', light: 'media/light.jpg' };
+  const pics = { dark: 'media/black.webp', light: 'media/light.webp' };
   const fmt = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₴';
   let kind = 'dark', qty = 1;
   const qtyEl = document.getElementById('qty'), totalEl = document.getElementById('total');
