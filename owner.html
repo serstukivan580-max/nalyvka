@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Кабинет владельца — Наливка</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7a0c16">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a0c16'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-size='20' fill='%23f2e9da'%3EН%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--milk:#f2e9da;--card:#fbf6ee;--wine:#7a0c16;--wine-hi:#960f1c;--ink:#140a0b;--line:rgba(20,10,11,.16);--ok:#2f6b3a;
+  --serif:"Playfair Display",Georgia,serif;--script:"Great Vibes",cursive;--sans:"Manrope",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--milk);color:var(--ink);font:500 17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100svh}
+h1,h2,p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1.5px solid var(--wine);background:var(--wine);color:var(--milk);font:700 15px/1 var(--sans);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,transform .15s}
+.btn:hover{background:var(--wine-hi);border-color:var(--wine-hi)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.line{background:transparent;color:var(--wine)}
+.btn.line:hover{background:var(--wine);color:var(--milk)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}
+.btn.small{min-height:44px;padding:0 18px;font-size:13.5px}
+
+/* вход */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px}
+.login form{width:min(440px,100%);background:var(--card);border-radius:28px;padding:clamp(28px,6vw,48px);box-shadow:0 30px 70px rgba(20,10,11,.14);text-align:center}
+.login .script{font:400 84px/1 var(--script);color:var(--wine)}
+.login h1{margin-top:6px;font:italic 400 30px/1.2 var(--serif)}
+.login label{display:block;margin-top:28px;text-align:left;font:700 13.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
+.login input[type=password],.login input[type=text]{width:100%;margin-top:10px;border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:10px 0;font:500 28px/1.2 var(--sans);letter-spacing:.12em;text-align:center;border-radius:0}
+.login input:focus{outline:none;border-bottom-color:var(--ink)}
+.login .remember{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:18px;font-size:16px;cursor:pointer}
+.login .remember input{width:20px;height:20px;accent-color:var(--wine)}
+.login .btn{width:100%;margin-top:24px}
+.login .err{margin-top:14px;font-weight:700;color:var(--wine);min-height:1.5em}
+.login .back{display:inline-block;margin-top:18px;font-weight:600;opacity:.75}
+
+/* кабинет */
+.top{position:sticky;top:0;z-index:5;background:rgba(242,233,218,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .mark{font:400 40px/1 var(--script);color:var(--wine);text-decoration:none}
+.top .title{font:italic 400 20px/1 var(--serif);margin-right:auto}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--card);border-radius:20px;padding:16px 18px}
+.stat b{display:block;font:800 34px/1 var(--sans);letter-spacing:-.02em}
+.stat span{display:block;margin-top:6px;font:700 13px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.stat.new b{color:var(--wine)}
+.tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;align-items:center}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-weight:700;font-size:15px;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--milk)}
+.tabs .upd{margin-left:auto;font-size:14px;opacity:.7}
+.list{display:grid;gap:14px;margin-top:18px}
+.empty{background:var(--card);border-radius:22px;padding:36px 22px;text-align:center;font:italic 400 22px/1.4 var(--serif)}
+.card{background:var(--card);border-radius:22px;padding:20px 22px;box-shadow:0 10px 30px rgba(20,10,11,.06);border-left:6px solid var(--wine);animation:in .45s var(--ease) both}
+.card.done{border-left-color:var(--ok);opacity:.82}
+.card.cancelled{border-left-color:#9b8f80;opacity:.6}
+.card.fresh{box-shadow:0 0 0 3px rgba(122,12,22,.35),0 10px 30px rgba(20,10,11,.06)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card .head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.card .no{font:500 28px/1 var(--serif)}
+.card .when{font-size:15px;opacity:.75}
+.badge{margin-left:auto;padding:6px 12px;border-radius:999px;font:800 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:var(--wine);color:var(--milk)}
+.done .badge{background:var(--ok)}
+.cancelled .badge{background:#9b8f80}
+.card .what{margin-top:12px;font:500 22px/1.3 var(--serif)}
+.card .what b{font:800 22px/1 var(--sans);color:var(--wine);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 22px;margin-top:14px}
+.grid div span{display:block;font:700 12.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+.grid div p{margin-top:4px;font-size:18px;font-weight:600;word-break:break-word}
+.grid a{text-decoration:none;border-bottom:1.5px solid currentColor}
+.comment{margin-top:12px;padding:12px 14px;background:rgba(122,12,22,.06);border-radius:14px;font-size:16.5px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.copy{background:none;border:0;padding:0 0 0 8px;cursor:pointer;font-size:14px;font-weight:700;color:var(--wine)}
+dialog{border:0;border-radius:24px;padding:28px;background:var(--card);width:min(420px,calc(100vw - 32px))}
+dialog::backdrop{background:rgba(20,10,11,.6)}
+dialog h2{font:italic 400 28px/1.2 var(--serif)}
+dialog label{display:block;margin-top:18px;font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--wine)}
+dialog input{width:100%;margin-top:8px;border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:8px 0;font:500 22px/1.2 var(--sans)}
+dialog input:focus{outline:none;border-bottom-color:var(--ink)}
+dialog .row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+dialog .msg{margin-top:12px;font-weight:700;color:var(--wine);min-height:1.4em}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));translate:-50% 0;background:var(--ink);color:var(--milk);padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+@media (max-width:640px){
+  .top .title{display:none}
+  .top .mark{font-size:34px;margin-right:auto}
+  .stats{gap:8px}
+  .stat{padding:12px 12px;border-radius:16px}
+  .stat b{font-size:26px}
+  .stat span{font-size:11.5px;letter-spacing:.06em}
+  .card{padding:18px 16px}
+  .card .no{font-size:24px}
+  .badge{margin-left:0}
+  .acts .btn{flex:1 1 auto}
+  .tabs .upd{width:100%;margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main class="login" id="login">
+  <form id="login-form" autocomplete="off">
+    <div class="script" aria-hidden="true">Наливка</div>
+    <h1>Кабинет владельца</h1>
+    <label for="code">Код доступа</label>
+    <input id="code" type="password" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="••••-••••-••••" required>
+    <label class="remember"><input type="checkbox" id="remember" checked> Запомнить на этом устройстве</label>
+    <button class="btn" type="submit">Войти</button>
+    <p class="err" id="login-err" role="alert"></p>
+    <a class="back" href="./">← На сайт</a>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="in">
+      <a class="mark" href="./" aria-label="На сайт">Наливка</a>
+      <span class="title">Кабинет владельца</span>
+      <button class="btn line small" type="button" id="refresh">Обновить</button>
+      <button class="btn line small" type="button" id="change">Сменить код</button>
+      <button class="btn line small" type="button" id="logout">Выйти</button>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat new"><b id="s-new">0</b><span>Новые</span></div>
+      <div class="stat"><b id="s-done">0</b><span>Выполнено</span></div>
+      <div class="stat"><b id="s-sum">0 ₴</b><span>Ждут оплаты</span></div>
+    </div>
+    <div class="tabs" role="group" aria-label="Фильтр заказов">
+      <button class="tab" type="button" data-f="new" aria-pressed="true">Новые</button>
+      <button class="tab" type="button" data-f="done" aria-pressed="false">Выполненные</button>
+      <button class="tab" type="button" data-f="cancelled" aria-pressed="false">Отменённые</button>
+      <button class="tab" type="button" data-f="all" aria-pressed="false">Все</button>
+      <span class="upd" id="upd"></span>
+    </div>
+    <div class="list" id="list" aria-live="polite"></div>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <form id="code-form" method="dialog">
+    <h2 id="dlg-title">Сменить код</h2>
+    <label for="new1">Новый код (от 6 символов)</label>
+    <input id="new1" type="text" minlength="6" autocomplete="off" spellcheck="false" required>
+    <label for="new2">Ещё раз</label>
+    <input id="new2" type="text" minlength="6" autocomplete="off" spellcheck="false" required>
+    <p class="msg" id="dlg-msg" role="alert"></p>
+    <div class="row">
+      <button class="btn" type="submit" id="save-code">Сохранить</button>
+      <button class="btn line" type="button" id="cancel-code">Отмена</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  const API = 'https://igvjouhmdtecbwtjdnqq.supabase.co/rest/v1/rpc/';
+  const KEY = 'sb_publishable_X4lm7LCX5fnpnQOPwSEUAA_E2LhunHJ';
+  const PRICE = 1200;
+  const NAMES = { dark: 'Чёрная этикетка', light: 'Светлая этикетка' };
+  const ST = { new: 'Новый', done: 'Выполнен', cancelled: 'Отменён' };
+  const $ = (id) => document.getElementById(id);
+  const fmt = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₴';
+  const when = (iso) => new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' });
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get: () => { try { return sessionStorage.getItem('ownerCode') || localStorage.getItem('ownerCode'); } catch (_) { return null; } },
+    set: (c, keep) => { try { sessionStorage.setItem('ownerCode', c); if (keep) localStorage.setItem('ownerCode', c); else localStorage.removeItem('ownerCode'); } catch (_) {} },
+    clear: () => { try { sessionStorage.removeItem('ownerCode'); localStorage.removeItem('ownerCode'); } catch (_) {} } };
+
+  let code = null, orders = [], filter = 'new', seen = new Set(), firstLoad = true, timer = 0;
+
+  async function rpc(fn, body) {
+    const r = await fetch(API + fn, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }
+  const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 2200); };
+  const errText = (e) => e === 'too_many' ? 'Слишком много попыток. Подождите 10 минут.' : e === 'bad_code' ? 'Неверный код.' : 'Нет связи. Попробуйте ещё раз.';
+
+  async function load(quiet) {
+    let d;
+    try { d = await rpc('owner_orders', { p_code: code }); } catch (_) { if (!quiet) toast('Нет связи с базой'); return false; }
+    if (!d.ok) { return d.error; }
+    const fresh = [];
+    for (const o of d.orders) { if (!firstLoad && !seen.has(o.id)) fresh.push(o.id); seen.add(o.id); }
+    orders = d.orders; firstLoad = false;
+    render(new Set(fresh));
+    if (fresh.length) { toast(fresh.length === 1 ? 'Новый заказ!' : 'Новых заказов: ' + fresh.length); beep(); }
+    $('upd').textContent = 'Обновлено в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    return true;
+  }
+  function beep() {
+    try { const a = new (window.AudioContext || window.webkitAudioContext)(); const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .08; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .18); } catch (_) {}
+  }
+  function render(fresh = new Set()) {
+    const n = orders.filter((o) => o.status === 'new');
+    $('s-new').textContent = n.length;
+    $('s-done').textContent = orders.filter((o) => o.status === 'done').length;
+    $('s-sum').textContent = fmt(n.reduce((a, o) => a + o.total, 0));
+    document.title = (n.length ? '(' + n.length + ') ' : '') + 'Кабинет владельца — Наливка';
+    const list = filter === 'all' ? orders : orders.filter((o) => o.status === filter);
+    if (!list.length) {
+      $('list').innerHTML = '<div class="empty">' + (filter === 'new' ? 'Новых заказов пока нет. Страница обновляется сама.' : 'Здесь пока пусто.') + '</div>';
+      return;
+    }
+    $('list').innerHTML = list.map((o) => {
+      const tel = o.phone.replace(/[^\d+]/g, '');
+      const acts = o.status === 'new'
+        ? '<button class="btn ok" data-id="' + o.id + '" data-s="done">✓ Готово, выполнен</button><button class="btn line small" data-id="' + o.id + '" data-s="cancelled">Отменить</button>'
+        : '<button class="btn line" data-id="' + o.id + '" data-s="new">Вернуть в новые</button>';
+      return '<article class="card ' + o.status + (fresh.has(o.id) ? ' fresh' : '') + '">' +
+        '<div class="head"><span class="no">№' + o.id + '</span><span class="when">' + esc(when(o.created_at)) + '</span><span class="badge">' + ST[o.status] + '</span></div>' +
+        '<p class="what">' + esc(NAMES[o.bottle] || o.bottle) + ' × ' + o.qty + ' — <b>' + fmt(o.total) + '</b></p>' +
+        '<div class="grid">' +
+          '<div><span>ФИО</span><p>' + esc(o.name) + '</p></div>' +
+          '<div><span>Телефон</span><p><a href="tel:' + esc(tel) + '">' + esc(o.phone) + '</a><button class="copy" type="button" data-copy="' + esc(o.phone) + '">копировать</button></p></div>' +
+          '<div><span>Населённый пункт</span><p>' + esc(o.city) + '</p></div>' +
+          '<div><span>Новая почта</span><p>Отделение №' + esc(o.branch) + '</p></div>' +
+        '</div>' +
+        (o.comment ? '<p class="comment">' + esc(o.comment) + '</p>' : '') +
+        (o.done_at ? '<p class="when" style="margin-top:10px">Выполнен ' + esc(when(o.done_at)) + '</p>' : '') +
+        '<div class="acts">' + acts + '</div></article>';
+    }).join('');
+  }
+
+  $('list').addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-copy]');
+    if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Номер скопирован'); } catch (_) {} return; }
+    const b = e.target.closest('[data-s]'); if (!b) return;
+    b.disabled = true;
+    try {
+      const d = await rpc('owner_set_status', { p_code: code, p_id: +b.dataset.id, p_status: b.dataset.s });
+      if (!d.ok) throw new Error(d.error);
+      const i = orders.findIndex((o) => o.id === d.order.id); if (i > -1) orders[i] = d.order;
+      render(); toast(b.dataset.s === 'done' ? 'Заказ №' + d.order.id + ' выполнен' : b.dataset.s === 'new' ? 'Заказ вернули в новые' : 'Заказ отменён');
+    } catch (_) { b.disabled = false; toast('Не получилось, попробуйте ещё раз'); }
+  });
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+    filter = t.dataset.f; document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-pressed', x === t)); render();
+  }));
+  $('refresh').addEventListener('click', async () => { const r = await load(); if (r === true) toast('Обновлено'); });
+
+  function enter() {
+    $('login').hidden = true; $('app').hidden = false;
+    clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(true); }, 30000);
+  }
+  function leave(msg) {
+    clearInterval(timer); store.clear(); code = null; orders = []; seen = new Set(); firstLoad = true;
+    $('app').hidden = true; $('login').hidden = false; $('login-err').textContent = msg || ''; $('code').value = ''; $('code').focus();
+  }
+  $('logout').addEventListener('click', () => leave());
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && code) load(true); });
+
+  $('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button'); btn.disabled = true; $('login-err').textContent = '';
+    code = $('code').value.trim().toUpperCase();
+    const r = await load();
+    btn.disabled = false;
+    if (r === true) { store.set(code, $('remember').checked); enter(); }
+    else { $('login-err').textContent = errText(r); code = null; }
+  });
+
+  const dlg = $('dlg');
+  $('change').addEventListener('click', () => { $('dlg-msg').textContent = ''; $('new1').value = ''; $('new2').value = ''; dlg.showModal(); });
+  $('cancel-code').addEventListener('click', () => dlg.close());
+  $('code-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const a = $('new1').value.trim().toUpperCase(), b = $('new2').value.trim().toUpperCase();
+    if (a.length < 6) { $('dlg-msg').textContent = 'Минимум 6 символов.'; return; }
+    if (a !== b) { $('dlg-msg').textContent = 'Коды не совпадают.'; return; }
+    try {
+      const d = await rpc('owner_change_code', { p_code: code, p_new: a });
+      if (!d.ok) throw new Error(d.error);
+      code = a; store.set(code, !!localStorage.getItem('ownerCode')); dlg.close(); toast('Код изменён. Запомните новый код.');
+    } catch (_) { $('dlg-msg').textContent = 'Не получилось сменить код.'; }
+  });
+
+  // автовход, если код запомнен
+  const saved = store.get();
+  if (saved) { code = saved; load(true).then((r) => { if (r === true) enter(); else leave(r === false ? '' : errText(r)); }); }
+  else $('code').focus();
+})();
+</script>
+</body>
+</html>
