@@ -77,6 +77,10 @@ a{color:inherit}
   text-shadow:0 .04em .02em rgba(122,12,22,.18),0 .18em .35em rgba(20,10,11,.22);
   opacity:clamp(0,1 - var(--p) * 8,1);animation:write 2.1s cubic-bezier(.5,.1,.2,1) .25s both}
 @keyframes write{from{clip-path:inset(-20% 100% -20% 0);opacity:.2}to{clip-path:inset(-20% 0 -20% 0)}}
+.hero .seq{position:absolute;inset:0;width:100%;height:100%;display:none}
+.seq-on .hero .seq{display:block}.seq-on .hero video{display:none}
+.hero .sub-m{display:none}
+.hero .glow,.hero h1 .word,.hero .cut,.hero .sub{will-change:opacity,transform}
 .hero .cut,.hero .cut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hero .cut{opacity:clamp(0,1 - var(--p) * 6,1)}
 .hero .sub{position:absolute;top:calc(var(--ty,45%) + var(--fs,160px) * .62);font:italic 400 calc(var(--fs,160px) * .2)/1.1 var(--serif);color:var(--ink);white-space:nowrap;
@@ -245,51 +249,86 @@ form .btn{align-self:flex-start;margin-top:6px}
   .steps figure{max-height:none}
   .opt{padding:24px 22px 22px}
 }
-/* ТЕЛЕФОН: бутылка крупно по центру, подписи двумя колонками под ней — ничего не мелкое и не налезает */
+/* ТЕЛЕФОН — переделано: крупно, просто, без тяжёлых эффектов */
 @media (max-width:640px){
   body{font-size:17px}
-  .top .wrap{height:68px}
-  .top .mark{font-size:19px}
-  .top .btn{min-height:48px;padding:0 22px;font-size:14px}
-  .hero{height:230vh}
-  .bottle{border-radius:28px 28px 0 0;padding:72px 0 60px}
-  .bottle h2{font-size:48px;margin-bottom:18px}
-  .spec{grid-template-columns:1fr 1fr;grid-template-areas:"pic pic" "l r";column-gap:18px;row-gap:28px}
-  .spec picture{grid-area:pic;justify-self:center}
-  .spec picture img{height:56svh;max-height:520px}
-  .notes.left{grid-area:l}.notes.right{grid-area:r}
-  .notes{gap:22px}
-  .notes.left li,.notes.right li{align-items:flex-start;text-align:left;padding:0 0 0 16px;border-left:1.5px solid var(--wine)}
-  .notes li::before,.notes li::after{display:none}
-  .notes b{font-size:40px}
-  .notes h3{font-size:30px}
-  .notes span,.notes p{font-size:13.5px;letter-spacing:.06em;margin-top:6px;line-height:1.35}
-  .scene-sec{border-radius:28px 28px 0 0;margin-top:-28px}
-  .steps{padding:84px 16px 56px}
-  .steps .veil{background:rgba(var(--milk-rgb),.9)}
-  .steps h2{font-size:44px}
-  .steps ol{grid-template-columns:1fr;row-gap:22px}
-  .steps li{display:grid;grid-template-columns:42% 1fr;gap:16px;align-items:center}
-  .steps .no{margin-top:0;font-size:38px}
-  .steps h3{font-size:27px;margin-top:2px}
-  .steps p{font-size:16.5px;margin-top:6px}
-  .choose{padding:84px 12px 44px}
-  .choose h2{font-size:38px}
-  .pick{gap:10px;width:100%}
-  .opt{flex:1 1 0;min-width:0;padding:20px 10px 18px;border-radius:22px}
-  .opt .shot{height:36svh}
-  .opt .name{font-size:23px;margin-top:14px}
-  .opt .price{font-size:13.5px;letter-spacing:.06em}
-  .opt .tick{top:12px;right:12px;width:26px;height:26px}
+  .top .wrap{height:64px}
+  .top .mark{font-size:18px}
+  .top .btn{min-height:46px;padding:0 20px;font-size:14px}
   .btn{min-height:58px;padding:0 28px;font-size:15px}
-  .order{padding:84px 12px 36px}
-  .panel{grid-template-columns:1fr;padding:28px 20px;border-radius:24px;gap:30px}
-  .order h2{font-size:44px}
-  .sum{gap:18px}
-  .sum .meta{font-size:13.5px;letter-spacing:.06em}
+
+  /* hero: «Наливка» за горлышком, подпись внизу перед бутылкой */
+  .hero{height:210vh}
+  .hero .shade-top{height:18%}
+  .hero h1 .word{text-shadow:none;animation-duration:1.6s}
+  .hero .glow{background:radial-gradient(closest-side,rgba(var(--milk-rgb),.55),rgba(var(--milk-rgb),0))}
+  .hero .sub{display:none}
+  .hero .sub-m{display:block;position:absolute;left:0;right:0;bottom:0;padding:90px 20px calc(54px + env(safe-area-inset-bottom));text-align:center;
+    font:italic 400 30px/1.15 var(--serif);color:var(--milk);background:linear-gradient(0deg,rgba(20,10,11,.78),rgba(20,10,11,.5) 55%,rgba(20,10,11,0));
+    opacity:clamp(0,1 - var(--p) * 7,1);animation:rise 1.1s var(--ease) 1.1s both;pointer-events:none}
+  .hint{top:auto;bottom:calc(16px + env(safe-area-inset-bottom))}
+
+  /* блок 2: бутылка, под ней 6 карточек 2×3 */
+  .bottle{margin-top:-30vh;border-radius:26px 26px 0 0;padding:64px 0 52px}
+  .bottle h2{font-size:46px;margin-bottom:10px}
+  .spec{grid-template-columns:1fr 1fr;grid-template-areas:"pic pic" "l r";column-gap:10px;row-gap:22px}
+  .spec picture{grid-area:pic;justify-self:center}
+  .spec picture img{height:min(52svh,480px)}
+  .notes.left{grid-area:l}.notes.right{grid-area:r}
+  .notes{gap:10px}
+  .notes.left li,.notes.right li{align-items:flex-start;text-align:left;padding:16px 14px 15px;background:#e9dcc6;border-radius:18px;min-height:112px;justify-content:flex-end}
+  .notes li::before,.notes li::after{display:none}
+  .notes b{font-size:38px}
+  .notes h3{font-size:27px}
+  .notes span,.notes p{font-size:13.5px;letter-spacing:.05em;margin-top:6px;line-height:1.3}
+
+  /* фоновые блоки: без параллакса и тяжёлых масок */
+  .scene-sec{border-radius:26px 26px 0 0;margin-top:-26px;min-height:0}
+  .scene-sec .bg img{transform:none}
+  .steps{padding:76px 16px 52px}
+  .steps .veil{background:rgba(var(--milk-rgb),.9)}
+  .steps h2{font-size:42px;margin-bottom:24px}
+  .steps ol{grid-template-columns:1fr 1fr;gap:20px 12px}
+  .steps li{display:block}
+  .steps figure{aspect-ratio:4/5;border-radius:16px}
+  .steps .no{margin-top:12px;font-size:32px}
+  .steps h3{font-size:24px;margin-top:2px}
+  .steps p{font-size:16px;margin-top:6px;line-height:1.45}
+  .js .steps figure{clip-path:none;opacity:0;transition:opacity .7s ease var(--d)}
+  .js .steps figure img{transform:none;transition:none}
+  .js .steps.in figure{opacity:1}
+
+  /* выбор: две карточки рядом, бутылки крупно */
+  .choose{padding:76px 12px 40px}
+  .choose h2{font-size:36px;padding:.14em .7em .2em}
+  .pick{gap:10px;width:100%}
+  .opt{flex:1 1 0;min-width:0;padding:18px 8px 16px;border-radius:22px;box-shadow:0 16px 34px rgba(20,10,11,.2)}
+  .opt .shot{height:min(38svh,330px)}
+  .opt .name{font-size:22px;margin-top:12px}
+  .opt .price{font-size:13.5px;letter-spacing:.04em}
+  .opt .tick{top:10px;right:10px;width:26px;height:26px}
+  .choose .go{align-self:stretch;width:100%;margin-top:20px}.choose .go .btn{width:100%}
+  .js .choose h2,.js .choose .opt,.js .choose .go{translate:0 24px}
+
+  /* заказ */
+  .order{padding:76px 12px 32px}
+  .panel{grid-template-columns:1fr;padding:26px 18px 24px;border-radius:24px;gap:26px;box-shadow:0 20px 44px rgba(20,10,11,.24)}
+  .order h2{font-size:42px}
+  .sum{gap:16px;margin-top:18px}
+  .sum .thumb{height:170px;width:81px}
+  .sum .meta{font-size:13.5px;letter-spacing:.05em}
+  .qty{gap:14px;margin-top:16px}
+  .qty button{width:52px;height:52px}
+  .total b{font-size:38px}
+  .f input{font-size:22px}
   .two{grid-template-columns:1fr}
   form .btn{align-self:stretch}
+  .js .order .panel{translate:0 30px}
+  .js .bottle h2{translate:0 20px}
+  .js .spec picture{translate:0 30px;scale:none}
+  .js .notes li>*{translate:none;transition-delay:calc(var(--d) * .5 + .3s)}
   .foot .wrap{flex-direction:column;align-items:flex-start;gap:0;font-size:15px}
+  .age::backdrop{backdrop-filter:none;background:rgba(20,10,11,.82)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -324,7 +363,9 @@ form .btn{align-self:flex-start;margin-top:6px}
         <img src="media/pour-first.jpg" alt="" fetchpriority="high">
       </picture>
       <video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
-      <script>(function(v){var m=matchMedia('(max-width:700px)').matches;v.poster=m?'media/pour-first-m.jpg':'media/pour-first.jpg';v.src=m?'media/pour-m.mp4':'media/pour.mp4'})(document.currentScript.previousElementSibling)</script>
+      <canvas class="seq" aria-hidden="true"></canvas>
+      <!-- телефон и планшет: кадры на canvas вместо перемотки видео (перемотка на телефонах лагает) -->
+      <script>(function(v){var m=matchMedia('(max-width:700px)').matches,t=matchMedia('(pointer:coarse)').matches;document.documentElement.classList.toggle('seq-on',m);if(!m){v.poster='media/pour-first.jpg';v.src='media/pour.mp4'}})(document.currentScript.previousElementSibling.previousElementSibling)</script>
       <div class="shade-top"></div>
       <div class="glow" aria-hidden="true"></div>
       <h1 id="hero-title"><span class="word" aria-hidden="true">Наливка</span><span class="sr">Януковская наливка от внука Януковича</span></h1>
@@ -334,6 +375,7 @@ form .btn{align-self:flex-start;margin-top:6px}
       </picture>
       <span class="sub l" aria-hidden="true">от внука</span>
       <span class="sub r" aria-hidden="true">Януковича</span>
+      <p class="sub-m" aria-hidden="true">от внука Януковича</p>
       <span class="hint" aria-hidden="true"></span>
     </div>
   </section>
@@ -497,7 +539,7 @@ form .btn{align-self:flex-start;margin-top:6px}
     top.classList.toggle('solid', bottle.getBoundingClientRect().top < 84);
     topBtn.classList.toggle('away', chooseEl.getBoundingClientRect().top < innerHeight * .6);
   };
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); onScroll();
+  let hq = false; addEventListener('scroll', () => { if (!hq) { hq = true; requestAnimationFrame(() => { hq = false; onScroll(); }); } }, { passive: true }); addEventListener('resize', onScroll); onScroll();
 
   /* название за бутылкой: координаты из кадра видео (object-fit: cover) */
   const mPhone = matchMedia('(max-width:700px)');
@@ -519,25 +561,46 @@ form .btn{align-self:flex-start;margin-top:6px}
     requestAnimationFrame(mouse);
   }
 
-  /* видео на главном экране управляется скроллом */
+  /* главный экран управляется скроллом: на компьютере — видео, на телефоне — кадры на canvas */
+  const seqOn = document.documentElement.classList.contains('seq-on');
+  const N = 84, frames = new Array(N);
+  let cv, ctx, drawn = -1;
+  if (seqOn) {
+    cv = hero.querySelector('.seq'); ctx = cv.getContext('2d', { alpha: false });
+    const size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(stage.clientWidth * r); cv.height = Math.round(stage.clientHeight * r); drawn = -1; };
+    size(); addEventListener('resize', size);
+    const load = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { frames[i] = im; res(); }; im.onerror = res; im.src = 'media/f/' + String(i + 1).padStart(3, '0') + '.webp'; });
+    // сначала первый кадр и каждый 6-й, потом остальные — анимация работает почти сразу
+    (async () => {
+      await load(0); draw(0);
+      const order = []; for (let i = 6; i < N; i += 6) order.push(i); for (let i = 1; i < N; i++) if (i % 6) order.push(i);
+      for (let k = 0; k < order.length; k += 6) await Promise.all(order.slice(k, k + 6).map(load));
+    })();
+  }
+  function draw(i) {
+    let j = i; while (j > 0 && !frames[j]) j--;
+    const im = frames[j]; if (!im || j === drawn) return;
+    const W = cv.width, H = cv.height, k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k;
+    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); drawn = j;
+  }
   if (!reduce) {
-    let dur = 0, cur = 0;
-    const prime = () => { dur = v.duration || 0; };
-    v.addEventListener('loadedmetadata', prime); if (v.readyState >= 1) prime();
-    addEventListener('touchstart', () => v.play().then(() => v.pause()).catch(() => {}), { once: true, passive: true });
+    let dur = 0, cur = 0, lastP = -1;
+    if (!seqOn) {
+      const prime = () => { dur = v.duration || 0; };
+      v.addEventListener('loadedmetadata', prime); if (v.readyState >= 1) prime();
+    }
     let live = true;
     new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; if (live && !was) requestAnimationFrame(tick); }).observe(hero);
     const tick = () => {
       if (!live) return;
       const total = hero.offsetHeight - innerHeight;
       const p = clamp(-hero.getBoundingClientRect().top / total);
-      stage.style.setProperty('--p', p.toFixed(4));
-      if (dur) {
-        const target = Math.min(p / .8, 1) * (dur - .04);
-        cur += (target - cur) * .18;
-        if (Math.abs(target - cur) < .002) cur = target;
-        if (Math.abs(v.currentTime - cur) > .015 && !v.seeking) v.currentTime = cur;
-      }
+      if (Math.abs(p - lastP) > .0005) { stage.style.setProperty('--p', p.toFixed(4)); lastP = p; }
+      const target = Math.min(p / .8, 1);
+      cur += (target - cur) * (seqOn ? .25 : .18);
+      if (Math.abs(target - cur) < .001) cur = target;
+      if (seqOn) draw(Math.round(cur * (N - 1)));
+      else if (dur) { const t = cur * (dur - .04); if (Math.abs(v.currentTime - t) > .015 && !v.seeking) v.currentTime = t; }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -565,17 +628,20 @@ form .btn{align-self:flex-start;margin-top:6px}
   /* появление блоков + мягкий параллакс фонов */
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
   document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  // параллакс фонов только на компьютере и только пока идёт скролл
   const pars = [...document.querySelectorAll('.par')];
-  if (!reduce) {
+  if (!reduce && !matchMedia('(max-width:640px)').matches) {
+    let queued = false;
     const par = () => {
+      queued = false;
       for (const p of pars) {
         const b = p.parentElement.getBoundingClientRect();
         if (b.bottom < 0 || b.top > innerHeight) continue;
         p.style.setProperty('--p', ((b.top + b.height / 2 - innerHeight / 2) / innerHeight).toFixed(3));
       }
-      requestAnimationFrame(par);
     };
-    requestAnimationFrame(par);
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(par); } }, { passive: true });
+    par();
   }
 
   /* выбор бутылки + количество + сумма */
