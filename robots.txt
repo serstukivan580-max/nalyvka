@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /nalyvka/owner.html
+Sitemap: https://serstukivan580-max.github.io/nalyvka/sitemap.xml

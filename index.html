@@ -4,19 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Януковская наливка — вишнёвая наливка от внука Януковича</title>
-<meta name="description" content="Домашняя вишнёвая наливка от внука Януковича. 1 л, 40%. Чёрная или светлая этикетка, доставка Новой почтой.">
+<meta name="description" content="Домашняя вишнёвая наливка от внука Януковича: 1 л, 40%, целые ягоды вишни, сахар и горилка. Чёрная или светлая этикетка, 1 200 ₴, доставка Новой почтой.">
+<link rel="canonical" href="https://serstukivan580-max.github.io/nalyvka/">
 <meta name="theme-color" content="#3a0b10">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Януковская наливка">
+<meta property="og:locale" content="ru_UA">
+<meta property="og:url" content="https://serstukivan580-max.github.io/nalyvka/">
 <meta property="og:title" content="Януковская наливка — от внука Януковича">
 <meta property="og:description" content="Вишнёвая наливка, 1 л, 40%. Доставка Новой почтой.">
 <meta property="og:image" content="https://serstukivan580-max.github.io/nalyvka/media/share.jpg">
-<meta property="og:url" content="https://serstukivan580-max.github.io/nalyvka/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Бутылка «Януковская наливка» на столе в хате">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%237a0c16'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Georgia' font-size='20' fill='%23f2e9da'%3EН%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@500;600;700;800&display=swap"></noscript>
+<!-- шрифты грузятся без блокировки показа; Great Vibes — только буквы слова «Наливка» -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap&text=%D0%9D%D0%B0%D0%BB%D0%B8%D0%B2%D0%BA" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap&text=%D0%9D%D0%B0%D0%BB%D0%B8%D0%B2%D0%BA"></noscript>
 <link rel="preload" as="image" href="media/pour-first-m.webp" type="image/webp" media="(max-width:700px)" fetchpriority="high">
 <link rel="preload" as="image" href="media/pour-first.webp" type="image/webp" media="(min-width:701px)" fetchpriority="high">
 <style>
@@ -57,9 +67,16 @@ a{color:inherit}
 /* шапка: светлая над видео, молочная полоса дальше */
 .top{position:fixed;inset:0 0 auto;z-index:50;transition:background-color .35s,box-shadow .35s;padding-top:env(safe-area-inset-top)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
-.top .mark{font:600 22px/1 var(--serif);letter-spacing:.16em;color:var(--milk);text-decoration:none;padding:12px 0;transition:color .35s}
+.top .mark{min-height:44px;display:inline-flex;align-items:center;font:600 22px/1 var(--serif);letter-spacing:.16em;color:var(--milk);text-decoration:none;padding:12px 0;transition:color .35s}
 .top .btn{min-height:54px;padding:0 28px;font-size:15px;transition:transform .2s var(--ease),background-color .2s,border-color .2s,opacity .35s,translate .35s var(--ease)}
 .top .btn.away{opacity:0;translate:0 -12px;pointer-events:none}
+.top .side{display:flex;align-items:center;gap:12px}
+.chat-btn{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:var(--milk);color:var(--wine);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--wine);transition:background-color .2s,color .2s,transform .15s}
+.chat-btn:hover{background:var(--wine);color:var(--milk)}
+.chat-btn:active{transform:scale(.95)}
+.chat-btn svg{width:26px;height:26px}
+.chat-btn .n{position:absolute;top:-5px;right:-5px;min-width:24px;padding:0 6px;border-radius:12px;background:var(--wine);color:var(--milk);font:800 14px/24px var(--sans);text-align:center;box-shadow:0 0 0 2px var(--milk)}
+.chat-btn .n[hidden]{display:none}
 .top.solid{background:var(--milk);box-shadow:0 1px 0 var(--line)}
 .top.solid .mark{color:var(--wine)}
 
@@ -79,7 +96,7 @@ a{color:inherit}
   opacity:clamp(0,1 - var(--p) * 8,1);animation:write 1.8s var(--ease) .2s both}
 @keyframes write{from{opacity:0;transform:translateY(.12em) scale(.96)}}
 .hero .seq{position:absolute;inset:0;width:100%;height:100%;display:none}
-.seq-on .hero .seq{display:block}.seq-on .hero video{display:none}
+.seq-on .hero .seq.ready{display:block}.seq-on .hero video{display:none}
 .hero .sub-m{display:none}
 .hero .glow,.hero h1 .word,.hero .cut,.hero .sub{will-change:opacity,transform}
 .hero .cut,.hero .cut img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -187,12 +204,15 @@ form{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,24px)}
 .two{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(14px,2vw,28px)}
 form .btn{align-self:flex-start;margin-top:6px}
 .note{font-size:17px;line-height:1.5;font-weight:500;max-width:32em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{font-size:16px;line-height:1.5;font-weight:500}
+.consent a{color:var(--wine);text-underline-offset:3px}
 .send-err{font-weight:700;color:var(--wine)}
 .done{display:none;padding:18px 0 0;border-top:1px solid var(--wine)}
 .done.show{display:block;animation:fadein .6s ease}
 @keyframes fadein{from{opacity:0}}
 .done p{font:400 clamp(24px,2vw,30px)/1.25 var(--serif)}
-.done a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:700 16px/1 var(--sans);color:var(--wine)}
+.done button{border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:700 16px/1 var(--sans);color:var(--wine)}
 
 .foot{position:relative;z-index:6;background:var(--milk)}
 .foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:calc(24px + env(safe-area-inset-bottom));font-size:16px;font-weight:600;color:var(--wine);flex-wrap:wrap}
@@ -250,12 +270,25 @@ form .btn{align-self:flex-start;margin-top:6px}
   .steps figure{max-height:none}
   .opt{padding:24px 22px 22px}
 }
+.doc{border:0;border-radius:26px;padding:0;background:var(--milk);color:var(--ink);width:min(760px,calc(100vw - 24px));max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:hidden}
+.doc::backdrop{background:rgba(20,10,11,.65)}
+.doc .in{max-height:inherit;overflow-y:auto;overscroll-behavior:contain;padding:34px clamp(20px,5vw,48px) 40px;font-size:17px;line-height:1.55}
+.doc h1{font:italic 400 clamp(32px,5vw,46px)/1.1 var(--serif);color:var(--wine);margin:0 50px 10px 0}
+.doc h2{font:500 25px/1.2 var(--serif);margin:28px 0 8px;letter-spacing:0;text-align:left}
+.doc p,.doc li{margin:0 0 10px;max-width:none}
+.doc ul{padding-left:22px;margin:0}
+.doc a{color:var(--wine)}
+.doc .todo{background:#f6d9a8;padding:0 6px;border-radius:4px}
+.doc-x{position:absolute;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:var(--wine);color:var(--milk);font:400 30px/1 var(--sans);cursor:pointer}
 /* ТЕЛЕФОН — переделано: крупно, просто, без тяжёлых эффектов */
 @media (max-width:640px){
   body{font-size:17px}
   .top .wrap{height:64px}
   .top .mark{font-size:18px}
   .top .btn{min-height:46px;padding:0 20px;font-size:14px}
+  .top .side{gap:10px}
+  .chat-btn{width:46px;height:46px}
+  .chat-btn svg{width:23px;height:23px}
   .btn{min-height:58px;padding:0 28px;font-size:15px}
 
   /* hero: «Наливка» за горлышком, подпись внизу перед бутылкой */
@@ -334,7 +367,7 @@ form .btn{align-self:flex-start;margin-top:6px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero{height:100svh}
-  .hero video{display:none}
+  .hero video,.hero .seq{display:none!important}
   .bottle{margin-top:0}
   .scene-sec .bg img{transform:none}
   .js .bottle h2,.js .spec picture,.js .notes li>*,.js .steps .no,.js .steps h3,.js .steps p,.js .steps h2,.js .choose h2,.js .choose .opt,.js .choose .go,.js .order .panel{opacity:1;translate:none;scale:none}
@@ -343,6 +376,15 @@ form .btn{align-self:flex-start;margin-top:6px}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"Януковская наливка",
+ "description":"Домашняя вишнёвая наливка: целые ягоды вишни, сахар и горилка. 1 л, 40%. Чёрная или светлая этикетка.",
+ "image":["https://serstukivan580-max.github.io/nalyvka/media/packshot.jpg","https://serstukivan580-max.github.io/nalyvka/media/black.jpg","https://serstukivan580-max.github.io/nalyvka/media/light.jpg"],
+ "brand":{"@type":"Brand","name":"Януковская наливка"},
+ "offers":{"@type":"Offer","price":"1200","priceCurrency":"UAH","url":"https://serstukivan580-max.github.io/nalyvka/"}}
+</script>
+<!-- GA4: вставить тег тут -->
+<!-- Meta Pixel: вставить тут -->
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -350,7 +392,10 @@ form .btn{align-self:flex-start;margin-top:6px}
 <header class="top" id="top">
   <div class="wrap">
     <a class="mark" href="#main">НАЛИВКА</a>
-    <a class="btn" href="#choose" data-go="choose">Заказать</a>
+    <div class="side">
+      <a class="btn" href="#choose" data-go="choose">Заказать</a>
+      <button class="chat-btn" id="chat-btn" type="button" aria-label="Открыть чат" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14A1.5 1.5 0 0 1 20.500 6v9.500A1.500 1.500 0 0 1 19 17h-7l-4.500 3.500V17H5a1.500 1.500 0 0 1-1.500-1.500V6A1.500 1.500 0 0 1 5 4.500z"/><path d="M8 9h8M8 12.500h5"/></svg><span class="n" hidden></span></button>
+    </div>
   </div>
 </header>
 
@@ -365,7 +410,7 @@ form .btn{align-self:flex-start;margin-top:6px}
         <source srcset="media/pour-first.webp" type="image/webp">
         <img src="media/pour-first.jpg" alt="" width="1280" height="720" fetchpriority="high">
       </picture>
-      <video muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <video muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
       <canvas class="seq" aria-hidden="true"></canvas>
       <!-- телефон и планшет: кадры на canvas вместо перемотки видео (перемотка на телефонах лагает) -->
       <script>(function(v){var m=matchMedia('(max-width:700px)').matches,t=matchMedia('(pointer:coarse)').matches;document.documentElement.classList.toggle('seq-on',m);if(!m){v.preload='none'}})(document.currentScript.previousElementSibling.previousElementSibling)</script>
@@ -374,7 +419,7 @@ form .btn{align-self:flex-start;margin-top:6px}
       <h1 id="hero-title"><span class="word" aria-hidden="true">Наливка</span><span class="sr">Януковская наливка от внука Януковича</span></h1>
       <picture class="cut" aria-hidden="true">
         <source media="(max-width:700px)" srcset="media/hero-cut-m.webp">
-        <img src="media/hero-cut.webp" alt="">
+        <img src="media/hero-cut.webp" alt="" width="1280" height="720" decoding="async">
       </picture>
       <span class="sub l" aria-hidden="true">от внука</span>
       <span class="sub r" aria-hidden="true">Януковича</span>
@@ -486,19 +531,22 @@ form .btn{align-self:flex-start;margin-top:6px}
       </div>
 
       <form id="form" novalidate>
-        <div class="f"><label for="f-name">ФИО</label><input id="f-name" name="name" autocomplete="name" placeholder="Иванов Иван Иванович" required><span class="err">Напишите фамилию, имя и отчество</span></div>
-        <div class="f"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required><span class="err">Проверьте номер телефона</span></div>
+        <!-- ловушка для спам-ботов: человек это поле не видит -->
+        <div class="hp" aria-hidden="true"><label for="f-site">Сайт</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="f"><label for="f-name">ФИО</label><input id="f-name" name="name" maxlength="120" autocomplete="name" placeholder="Иванов Иван Иванович" required><span class="err">Напишите фамилию, имя и отчество</span></div>
+        <div class="f"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" maxlength="30" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required><span class="err">Проверьте номер телефона</span></div>
         <div class="two">
-          <div class="f"><label for="f-city">Населённый пункт</label><input id="f-city" name="city" autocomplete="address-level2" placeholder="Город или село" required><span class="err">Укажите населённый пункт</span></div>
+          <div class="f"><label for="f-city">Населённый пункт</label><input id="f-city" name="city" maxlength="120" autocomplete="address-level2" placeholder="Город или село" required><span class="err">Укажите населённый пункт</span></div>
           <div class="f"><label for="f-branch">Отделение Новой почты</label><input id="f-branch" name="branch" inputmode="numeric" placeholder="№ 12" required><span class="err">Номер отделения</span></div>
         </div>
-        <div class="f"><label for="f-comment">Комментарий <span style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.7">— если нужно</span></label><input id="f-comment" name="comment" maxlength="300" placeholder="Удобное время для звонка"></div>
+        <div class="f"><label for="f-comment">Комментарий <span style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.7">— если нужно</span></label><input id="f-comment" name="comment" maxlength="300" placeholder="Пожелания к заказу"></div>
         <button class="btn" type="submit">Отправить заказ <span class="arrow" aria-hidden="true"></span></button>
-        <p class="note">Доставка Новой почтой. После заказа мы позвоним, чтобы подтвердить его.</p>
+        <p class="note">Доставка Новой почтой. После отправки откроется чат: там будут ваш заказ и реквизиты для оплаты.</p>
+        <p class="consent">Нажимая «Отправить заказ», вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a> и <a href="oferta.html">условиями заказа</a>.</p>
         <p class="send-err" id="send-err" role="alert" hidden></p>
         <div class="done" id="done" role="status">
-          <p id="done-text">Заказ принят. Мы позвоним, чтобы подтвердить.</p>
-          <a href="https://ig.me/m/vnuk_yanukevicha" target="_blank" rel="noopener">Написать нам в Instagram →</a>
+          <p id="done-text">Заказ принят.</p>
+          <button type="button" id="done-chat">Открыть чат с заказом</button>
         </div>
       </form>
     </div>
@@ -508,10 +556,15 @@ form .btn{align-self:flex-start;margin-top:6px}
 <footer class="foot">
   <div class="wrap">
     <span>18+ · Чрезмерное употребление алкоголя вредит вашему здоровью</span>
-    <a href="https://www.instagram.com/vnuk_yanukevicha/" target="_blank" rel="noopener">@vnuk_yanukevicha</a>
-    <a class="owner" href="owner.html">Вход для владельца</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="oferta.html">Условия заказа</a>
   </div>
 </footer>
+
+<dialog class="doc" id="doc" aria-label="Документ">
+  <button class="doc-x" type="button" aria-label="Закрыть">×</button>
+  <div class="in" tabindex="0"></div>
+</dialog>
 
 <dialog class="age" id="age" aria-labelledby="age-title">
   <div class="box">
@@ -602,7 +655,7 @@ form .btn{align-self:flex-start;margin-top:6px}
     let j = i; while (j > 0 && !frames[j]) j--;
     const im = frames[j]; if (!im || j === drawn) return;
     const W = cv.width, H = cv.height, k = Math.max(W / im.width, H / im.height), w = im.width * k, h = im.height * k;
-    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); drawn = j;
+    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); if (drawn < 0) cv.classList.add('ready'); drawn = j;
   }
   if (!reduce) {
     let dur = 0, cur = 0, lastP = -1;
@@ -695,17 +748,16 @@ form .btn{align-self:flex-start;margin-top:6px}
   render();
 
   /* отправка: проверка → заказ сохраняется в базе (кабинет владельца) → номер заказа */
-  const API = 'https://igvjouhmdtecbwtjdnqq.supabase.co/rest/v1/rpc/';
-  const KEY = 'sb_publishable_X4lm7LCX5fnpnQOPwSEUAA_E2LhunHJ';
   const form = document.getElementById('form'), done = document.getElementById('done'), doneText = document.getElementById('done-text');
   const sendErr = document.getElementById('send-err'), sendBtn = form.querySelector('button[type=submit]');
   const checks = {
     name: (x) => x.trim().split(/\s+/).length >= 2,
-    phone: (x) => x.replace(/\D/g, '').length >= 10,
+    phone: (x) => /^\+?[\d ().-]+$/.test(x.trim()) && /^\d{10,15}$/.test(x.replace(/\D/g, '')),
     city: (x) => x.trim().length >= 2,
     branch: (x) => /^№?\s*\d{1,5}$/.test(x.trim()),
   };
   form.addEventListener('input', (e) => { const f = e.target.closest('.f'); const ok = checks[e.target.name]; if (f && ok && f.classList.contains('bad') && ok(e.target.value)) { f.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); } });
+  document.getElementById('done-chat').addEventListener('click', () => window.NalyvkaChat.open());
   let sending = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -718,27 +770,40 @@ form .btn{align-self:flex-start;margin-top:6px}
       if (!good && !firstBad) firstBad = inp;
     }
     if (firstBad) { firstBad.focus(); return; }
+    if (form.elements.website.value) { done.classList.add('show'); return; } // бот заполнил ловушку — ничего не отправляем
     const val = (k) => form.elements[k].value.trim();
     sending = true; sendBtn.disabled = true; sendErr.hidden = true;
     const label = sendBtn.firstChild.textContent; sendBtn.firstChild.textContent = 'Отправляем… ';
     try {
-      const r = await fetch(API + 'place_order', {
-        method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_bottle: kind, p_qty: qty, p_name: val('name'), p_phone: val('phone'), p_city: val('city'), p_branch: val('branch').replace(/^№\s*/, ''), p_comment: val('comment') || null }),
-      });
-      const d = await r.json();
-      if (!r.ok || !d.ok) throw new Error(d && d.error || 'http');
-      doneText.textContent = 'Заказ №' + d.id + ' принят: ' + names[kind].toLowerCase() + ', ' + qty + ' шт., ' + fmt(qty * PRICE) + '. Мы позвоним, чтобы подтвердить.';
+      // chat.js сохраняет заказ и сразу открывает чат с заказом и реквизитами
+      const d = await window.NalyvkaChat.order({ p_bottle: kind, p_qty: qty, p_name: val('name'), p_phone: val('phone'), p_city: val('city'), p_branch: val('branch').replace(/^№\s*/, ''), p_comment: val('comment') || null });
+      doneText.textContent = 'Заказ №' + d.id + ' принят: ' + names[kind].toLowerCase() + ', ' + qty + ' шт., ' + fmt(qty * PRICE) + '. Оплата и ответы продавца — в чате.';
       done.classList.add('show');
+      // события для аналитики (сработают, когда GA4 / Meta Pixel будут подключены)
+      if (window.gtag) gtag('event', 'generate_lead', { value: qty * PRICE, currency: 'UAH' });
+      if (window.fbq) fbq('track', 'Lead', { value: qty * PRICE, currency: 'UAH' });
       form.querySelectorAll('input').forEach((i) => { i.value = ''; });
-      done.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
     } catch (err) {
-      sendErr.textContent = 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз, или напишите нам в Instagram @vnuk_yanukevicha.';
+      sendErr.textContent = err.message === 'invalid' ? 'Проверьте данные в форме: что-то заполнено с ошибкой.' : err.message === 'busy' ? 'Сейчас слишком много заказов. Попробуйте через несколько минут.' : 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';
       sendErr.hidden = false;
     } finally {
       sending = false; sendBtn.disabled = false; sendBtn.firstChild.textContent = label;
     }
   });
+
+  /* политика и условия открываются поверх страницы: покупатель не уходит с сайта и не теряет форму */
+  const doc = document.getElementById('doc'), docBody = doc.querySelector('.in');
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('a[href="privacy.html"],a[href="oferta.html"]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    try {
+      const r = await fetch(a.getAttribute('href')); if (!r.ok) throw 0;
+      const m = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main');
+      docBody.replaceChildren(...m.childNodes); if (!doc.open) doc.showModal(); docBody.scrollTop = 0;
+    } catch (_) { location.href = a.href; }
+  });
+  doc.addEventListener('click', (e) => { if (e.target === doc || e.target.closest('.doc-x')) doc.close(); });
 
   /* 18+ */
   const age = document.getElementById('age');
@@ -751,5 +816,6 @@ form .btn{align-self:flex-start;margin-top:6px}
   }
 })();
 </script>
+<script src="chat.js" defer></script>
 </body>
 </html>
