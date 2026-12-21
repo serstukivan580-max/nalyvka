@@ -364,6 +364,56 @@ form .btn{align-self:flex-start;margin-top:6px}
   .foot .wrap{flex-direction:column;align-items:flex-start;gap:0;font-size:15px}
   .age::backdrop{backdrop-filter:none;background:rgba(20,10,11,.82)}
 }
+/* ТЕЛЕФОН: каждый блок — один экран, без выезжающих анимаций (они дёргали блоки при прокрутке) */
+@media (max-width:640px){
+  .js .bottle h2,.js .spec picture,.js .notes li>*,.js .steps figure,.js .steps .no,.js .steps h3,.js .steps p,.js .steps h2,
+  .js .choose h2,.js .choose .go,.js .order .panel{opacity:1;translate:none;scale:none;transition:none}
+  .js .choose .opt{opacity:1;translate:none;transition:outline-color .3s}
+  .js .steps figure img{transform:none;transition:none}
+
+  .bottle{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:72px 0 24px}
+  .bottle h2{font-size:40px;margin-bottom:6px}
+  .spec{row-gap:12px}
+  .spec picture img{height:clamp(190px,calc(100svh - 470px),420px)}
+  .notes{gap:8px}
+  .notes.left li,.notes.right li{min-height:0;padding:10px 12px 11px;border-radius:16px;justify-content:center}
+  .notes b{font-size:29px}
+  .notes h3{font-size:22px}
+  .notes span,.notes p{font-size:13px;margin-top:3px}
+
+  .steps{min-height:100svh;padding:72px 16px 24px}
+  .steps h2{font-size:36px;margin-bottom:16px}
+  .steps ol{grid-template-columns:1fr;gap:12px}
+  .steps li{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}
+  .steps figure{aspect-ratio:1;border-radius:14px}
+  .steps li>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px}
+  .steps .no{margin:0;font-size:22px}
+  .steps h3{margin:0;font-size:23px}
+  .steps p{flex-basis:100%;margin-top:3px;font-size:16px;line-height:1.38}
+
+  .choose{min-height:100svh;padding:72px 12px 24px}
+  .choose h2{font-size:34px}
+  .pick{margin-top:16px}
+  .opt .shot{height:clamp(200px,calc(100svh - 400px),330px)}
+  .choose .go{margin-top:16px}
+
+  .order{padding:72px 10px 24px}
+  .panel{padding:20px 16px;gap:14px}
+  .order h2{font-size:36px}
+  .sum{margin-top:10px;gap:14px}
+  .sum .thumb{height:104px;width:50px}
+  .sum .what{font-size:24px}
+  .qty{margin-top:8px}
+  .qty button{width:46px;height:46px}
+  .total{margin-top:12px;padding-top:10px}
+  .total b{font-size:32px}
+  form{gap:12px}
+  .f{gap:2px}
+  .f label{font-size:13px;letter-spacing:.1em}
+  .f input{font-size:20px;padding:6px 0 8px}
+  .two{grid-template-columns:1.25fr 1fr;align-items:end;gap:12px}
+  .note,.consent{font-size:15px;line-height:1.4}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .hero{height:100svh}
@@ -463,13 +513,13 @@ form .btn{align-self:flex-start;margin-top:6px}
     <div class="in-wrap">
       <h2 id="steps-title">Как мы её делаем</h2>
       <ol>
-        <li style="--i:0"><figure><picture><source srcset="media/step-1.webp" type="image/webp"><img src="media/step-1.jpg" alt="Спелая вишня в плетёной корзине" width="560" height="750" loading="lazy"></picture></figure>
+        <li style="--i:0"><figure><picture><source media="(max-width:640px)" srcset="media/step-1-s.webp" type="image/webp"><source srcset="media/step-1.webp" type="image/webp"><img src="media/step-1.jpg" alt="Спелая вишня в плетёной корзине" width="560" height="750" loading="lazy"></picture></figure>
           <div><span class="no">01</span><h3>Сбор</h3><p>Берём спелую тёмную вишню целиком, с косточкой.</p></div></li>
-        <li style="--i:1"><figure><picture><source srcset="media/step-2.webp" type="image/webp"><img src="media/step-2.jpg" alt="Банка с вишней, пересыпанной сахаром" width="560" height="750" loading="lazy"></picture></figure>
+        <li style="--i:1"><figure><picture><source media="(max-width:640px)" srcset="media/step-2-s.webp" type="image/webp"><source srcset="media/step-2.webp" type="image/webp"><img src="media/step-2.jpg" alt="Банка с вишней, пересыпанной сахаром" width="560" height="750" loading="lazy"></picture></figure>
           <div><span class="no">02</span><h3>Сахар</h3><p>Засыпаем вишню сахаром, и она сама пускает сок.</p></div></li>
-        <li style="--i:2"><figure><picture><source srcset="media/step-3.webp" type="image/webp"><img src="media/step-3.jpg" alt="Банки с наливкой на подоконнике в хате" width="560" height="750" loading="lazy"></picture></figure>
+        <li style="--i:2"><figure><picture><source media="(max-width:640px)" srcset="media/step-3-s.webp" type="image/webp"><source srcset="media/step-3.webp" type="image/webp"><img src="media/step-3.jpg" alt="Банки с наливкой на подоконнике в хате" width="560" height="750" loading="lazy"></picture></figure>
           <div><span class="no">03</span><h3>Настаивание</h3><p>Заливаем горилкой и держим на подоконнике, пока не потемнеет.</p></div></li>
-        <li style="--i:3"><figure><picture><source srcset="media/step-4.webp" type="image/webp"><img src="media/step-4.jpg" alt="Бутылка наливки на столе в хате" width="560" height="747" loading="lazy"></picture></figure>
+        <li style="--i:3"><figure><picture><source media="(max-width:640px)" srcset="media/step-4-s.webp" type="image/webp"><source srcset="media/step-4.webp" type="image/webp"><img src="media/step-4.jpg" alt="Бутылка наливки на столе в хате" width="560" height="747" loading="lazy"></picture></figure>
           <div><span class="no">04</span><h3>Розлив</h3><p>Разливаем по литровым бутылкам вместе с ягодами.</p></div></li>
       </ol>
     </div>
@@ -621,7 +671,9 @@ form .btn{align-self:flex-start;margin-top:6px}
     stage.style.setProperty('--fs', fs.toFixed(1) + 'px');
     stage.style.setProperty('--bw', (f.bw * k).toFixed(1) + 'px');
   }
-  heroLayout(); addEventListener('resize', heroLayout); mPhone.addEventListener('change', heroLayout);
+  const RO = 'ResizeObserver' in window;
+  if (RO) new ResizeObserver(() => heroLayout()).observe(stage); else { heroLayout(); addEventListener('resize', heroLayout); }
+  mPhone.addEventListener('change', () => heroLayout());
   if (!reduce && matchMedia('(pointer:fine)').matches) {
     let tx = 0, ty = 0, mx = 0, my = 0;
     addEventListener('pointermove', (e) => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1; }, { passive: true });
@@ -648,8 +700,9 @@ form .btn{align-self:flex-start;margin-top:6px}
   ['scroll', 'wheel', 'touchstart', 'pointerdown', 'pointermove', 'keydown'].forEach((ev) => addEventListener(ev, startHeavy, { once: true, passive: true }));
   if (seqOn) {
     cv = hero.querySelector('.seq'); ctx = cv.getContext('2d', { alpha: false });
-    const size = () => { const r = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(stage.clientWidth * r); cv.height = Math.round(stage.clientHeight * r); drawn = -1; };
-    size(); addEventListener('resize', size);
+    // холст меняем только если размер правда изменился: иначе он очищается и картинка мигает (на телефоне при каждом движении адресной строки)
+    const size = (W, H) => { const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(W * r), h = Math.round(H * r); if (w === cv.width && h === cv.height) return; cv.width = w; cv.height = h; drawn = -1; };
+    if (RO) new ResizeObserver(([e]) => size(e.contentRect.width, e.contentRect.height)).observe(stage); else size(stage.clientWidth, stage.clientHeight);
   }
   function draw(i) {
     let j = i; while (j > 0 && !frames[j]) j--;
@@ -711,10 +764,9 @@ form .btn{align-self:flex-start;margin-top:6px}
     };
     addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(par); } }, { passive: true });
   }
-  measure();
-  addEventListener('resize', measure); addEventListener('load', measure);
-  if (document.fonts) document.fonts.ready.then(measure);
-  if ('ResizeObserver' in window) { let rq = 0; new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(measure); }).observe(document.body); }
+  // меряем, когда браузер уже разложил страницу (ResizeObserver), — без принудительной перекомпоновки
+  if (RO) new ResizeObserver(() => measure()).observe(document.body);
+  else { measure(); addEventListener('resize', measure); addEventListener('load', measure); }
 
   /* выбор бутылки + количество + сумма */
   const PRICE = 1200, MAX = 20;
