@@ -52,6 +52,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     $('s-paid').textContent = orders.filter((o) => o.status === 'paid').length;
     $('s-sum').textContent = fmt(n.reduce((a, o) => a + o.total, 0));
     title(); talkOrders();
+    $('o-n2').hidden = !n.length; $('o-n2').textContent = n.length;
     const list = filter === 'all' ? orders : orders.filter((o) => o.status === filter);
     if (!list.length) {
       $('list').innerHTML = '<div class="empty">' + (filter === 'new' ? 'Новых заказов пока нет. Страница обновляется сама.' : 'Здесь пока пусто.') + '</div>';
@@ -95,7 +96,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     if (cur && !$('v-chats').hidden) await loadTalk();
   }
   function renderChats() {
-    const n = unreadAll(); $('c-n').hidden = !n; $('c-n').textContent = n; title();
+    const n = unreadAll(); for (const x of ['c-n', 'c-n2']) { $(x).hidden = !n; $(x).textContent = n; } title();
     $('people').innerHTML = chats.length ? chats.map((c) => '<button class="person" type="button" data-c="' + c.id + '" aria-current="' + (c.id === cur) + '"><b>' + esc(chatName(c)) + (c.unread ? '<i>' + c.unread + '</i>' : '') + '</b><span>' + (c.last_own ? 'Вы: ' : '') + esc(c.last) + '</span><small>' + esc(when(c.last_at)) + '</small></button>').join('')
       : '<div class="empty">Сообщений пока нет. Они появятся, когда покупатель напишет в чат на сайте.</div>';
     const c = chats.find((x) => x.id === cur); if (c) $('t-name').textContent = chatName(c);
@@ -136,10 +137,11 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     cur = id; const on = !!id;
     $('v-chats').classList.toggle('open', on); $('pickone').hidden = on;
     ['t-head', 'msgs', 't-form'].forEach((x) => { $(x).hidden = !on; });
+    document.documentElement.classList.toggle('in-talk', on && phone.matches); fit();
     renderChats(); talkOrders(); if (on) loadTalk();
   }
-  $('people').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) openTalk(+b.dataset.c); });
-  $('t-back').addEventListener('click', () => openTalk(null));
+  $('people').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) goTalk(+b.dataset.c); });
+  $('t-back').addEventListener('click', () => backTalk());
   $('t-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('t-form').requestSubmit(); } });
   $('t-form').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -154,11 +156,23 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     b.disabled = false;
   });
   function show(v) {
-    document.querySelectorAll('.view').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === v));
+    document.querySelectorAll('[data-v]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === v));
+    if (phone.matches) scrollTo(0, 0);
     $('v-orders').hidden = v !== 'orders'; $('v-chats').hidden = v !== 'chats';
     if (v === 'chats') loadChats();
   }
-  document.querySelectorAll('.view').forEach((x) => x.addEventListener('click', () => show(x.dataset.v)));
+  document.querySelectorAll('[data-v]').forEach((x) => x.addEventListener('click', () => show(x.dataset.v)));
+
+  /* телефон: переписка на весь экран, системная кнопка «назад» её закрывает, клавиатура не закрывает поле ответа */
+  const phone = matchMedia('(max-width:640px)'), vv = window.visualViewport, talkEl = document.querySelector('.talk');
+  const fit = () => { const on = phone.matches && cur && vv; talkEl.style.height = on ? vv.height + 'px' : ''; talkEl.style.bottom = on ? 'auto' : ''; talkEl.style.transform = on && vv.offsetTop ? 'translateY(' + vv.offsetTop + 'px)' : ''; if (on) $('msgs').scrollTop = $('msgs').scrollHeight; };
+  if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
+  phone.addEventListener('change', fit);
+  function goTalk(id) { if (phone.matches && !cur && id) history.pushState({ talk: 1 }, ''); openTalk(id); }
+  function backTalk() { if (history.state && history.state.talk) history.back(); else openTalk(null); }
+  addEventListener('popstate', () => { if (cur) openTalk(null); });
+  $('more').addEventListener('click', () => $('sheet').showModal());
+  $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) { $('sheet').close(); return; } const b = e.target.closest('[data-do]'); if (!b) return; $('sheet').close(); if (b.dataset.do === 'logout' && !confirm('Выйти из кабинета?')) return; $(b.dataset.do).click(); });
   function chatLoop() {
     clearTimeout(chatTimer);
     if (code && !document.hidden) loadChats().then(() => { clearTimeout(chatTimer); chatTimer = setTimeout(chatLoop, $('v-chats').hidden ? 15000 : 5000); });
@@ -172,7 +186,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     });
   }
   async function onAct(e) {
-    const t = e.target.closest('[data-talk]'); if (t) { show('chats'); openTalk(+t.dataset.talk); return; }
+    const t = e.target.closest('[data-talk]'); if (t) { show('chats'); goTalk(+t.dataset.talk); return; }
     const c = e.target.closest('[data-copy]');
     if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Номер скопирован'); } catch (_) {} return; }
     const b = e.target.closest('[data-s]'); if (!b) return;
