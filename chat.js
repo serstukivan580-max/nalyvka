@@ -206,10 +206,11 @@
     box.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.documentElement.classList.add('ch-lock');
     if (!log.childElementCount && !token) greet();
     fit(); down(); mark(); pull().then(plan);
-    if (phone.matches) $('.ch-x').focus(); else ta.focus();
+    if (phone.matches) { $('.ch-x').focus(); if (!(history.state && history.state.ch)) history.pushState({ ch: 1 }, ''); } else ta.focus();
   }
-  function close() { box.hidden = true; document.documentElement.classList.remove('ch-lock'); btn.setAttribute('aria-expanded', 'false'); btn.focus({ preventScroll: true }); fit(); plan(); }
-  btn.onclick = () => (box.hidden ? open() : close()); $('.ch-x').onclick = close;
+  function close(fromBack) { if (box.hidden) return; if (fromBack !== true && history.state && history.state.ch) { history.back(); return; } box.hidden = true; document.documentElement.classList.remove('ch-lock'); btn.setAttribute('aria-expanded', 'false'); btn.focus({ preventScroll: true }); fit(); plan(); }
+  btn.onclick = () => (box.hidden ? open() : close()); $('.ch-x').onclick = () => close();
+  addEventListener('popstate', () => { if (!box.hidden && !(history.state && history.state.ch)) close(true); });
   box.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
 
   const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight + 3, 120) + 'px'; };

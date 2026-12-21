@@ -201,7 +201,7 @@ form{display:flex;flex-direction:column;gap:clamp(16px,2.6vh,24px)}
 .f.bad input{border-bottom-color:var(--wine)}
 .f .err{display:none;font-size:16px;font-weight:600;color:var(--wine)}
 .f.bad .err{display:block}
-.two{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(14px,2vw,28px)}
+.two{display:grid;grid-template-columns:1fr;gap:clamp(14px,2vw,28px)}
 form .btn{align-self:flex-start;margin-top:6px}
 .note{font-size:17px;line-height:1.5;font-weight:500;max-width:32em}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -411,8 +411,67 @@ form .btn{align-self:flex-start;margin-top:6px}
   .f{gap:2px}
   .f label{font-size:13px;letter-spacing:.1em}
   .f input{font-size:20px;padding:6px 0 8px}
-  .two{grid-template-columns:1.25fr 1fr;align-items:end;gap:12px}
+  .two{grid-template-columns:1fr;gap:12px}
   .note,.consent{font-size:15px;line-height:1.4}
+}
+/* ТЕЛЕФОН: «Что в бутылке» — как на компьютере: бутылка в центре, подписи с линиями по бокам */
+@media (max-width:640px){
+  .bottle .wrap{padding:0 8px}
+  .spec{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:none;column-gap:2px;row-gap:0}
+  .spec picture,.notes.left,.notes.right{grid-area:auto}
+  .spec picture img{--bh:clamp(300px,62svh,540px);height:var(--bh);width:calc(var(--bh) * .33);object-fit:cover;object-position:55% 50%}
+  .notes{gap:clamp(22px,6svh,48px)}
+  .notes.left li,.notes.right li{background:none;border-radius:0;min-height:0;justify-content:flex-start}
+  .notes.left li{align-items:flex-end;text-align:right;padding:0 20px 0 0}
+  .notes.right li{align-items:flex-start;text-align:left;padding:0 0 0 20px}
+  .notes li::before,.notes li::after{display:block}
+  .notes li::before{top:15px;width:14px}
+  .notes li::after{top:12px;width:7px;height:7px}
+  .notes.left li::after{right:-3px}.notes.right li::after{left:-3px}
+  .notes b{font-size:30px}
+  .notes h3{font-size:clamp(16px,4.4vw,21px)}
+  .notes span,.notes p{font-size:13px;letter-spacing:.03em;line-height:1.25;margin-top:5px;hyphens:auto}
+  .js .notes li::before{transform:none;transition:none}
+  .js .notes li::after{scale:1;transition:none}
+
+  /* заказ: на экране — бутылка, количество, сумма и «Заказать»; анкета — в окне */
+  .order{min-height:100svh}
+  .order .panel{grid-template-columns:1fr;gap:0}
+  .sum .thumb{height:150px;width:72px}
+  .buy-go{width:100%;margin-top:20px}
+}
+.buy-go{display:none}
+@media (max-width:640px){.buy-go{display:inline-flex}}
+.buy{border:0;padding:0;margin:0;inset:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--milk);color:var(--ink);display:none;flex-direction:column}
+.buy[open]{display:flex;animation:buy-up .32s var(--ease)}
+@keyframes buy-up{from{transform:translateY(30%);opacity:0}}
+.buy::backdrop{background:rgba(20,10,11,.6)}
+.buy-top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 10px 12px 20px;background:var(--wine);color:var(--milk)}
+.buy-top div{flex:1;min-width:0}
+.buy-top b{display:block;font:500 25px/1.15 var(--serif)}
+.buy-top span{display:block;margin-top:3px;font-size:16px;font-weight:600}
+.buy-x{width:48px;height:48px;flex:none;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.buy-x svg{width:24px;height:24px}
+.buy-x:focus-visible{outline-color:var(--milk)}
+.buy-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 18px calc(20px + env(safe-area-inset-bottom))}
+.buy form{gap:16px}
+.buy .f input{font-size:21px}
+.buy .note{display:none}
+.buy .consent{font-size:14px;line-height:1.4;opacity:.85}
+.buy form .btn{align-self:stretch;margin-top:4px}
+/* подсказки: населённые пункты и отделения Новой почты */
+.ac{margin-top:6px;border:1.5px solid var(--line);border-radius:16px;background:#fbf6ee;max-height:290px;overflow-y:auto;overscroll-behavior:contain}
+.ac button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:11px 14px;min-height:50px;font:700 16px/1.3 var(--sans);color:var(--ink);cursor:pointer}
+.ac button:last-child{border-bottom:0}
+.ac button small{display:block;margin-top:2px;font-weight:500;font-size:14.5px;opacity:.75}
+.ac button[aria-selected=true]{background:#efe3cf}
+@media (hover:hover){.ac button:hover{background:#efe3cf}}
+.ac p{margin:0;padding:12px 14px;font-size:15.5px;line-height:1.4;font-weight:600}
+
+/* ТЕЛЕФОН: блоки во весь экран, следующий мягко наезжает на предыдущий, как карточки */
+@media (max-width:640px){
+  .bottle,.scene-sec{position:sticky;top:min(0px,calc(100svh - var(--h,100svh)))}
+  .scene-sec{box-shadow:0 -14px 34px rgba(20,10,11,.2)}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -578,16 +637,17 @@ form .btn{align-self:flex-start;margin-top:6px}
           </div>
         </div>
         <div class="total"><span>Итого</span><b id="total">1 200 ₴</b></div>
+        <button class="btn buy-go" type="button" id="buy-go">Заказать <span class="arrow" aria-hidden="true"></span></button>
       </div>
 
       <form id="form" novalidate>
         <!-- ловушка для спам-ботов: человек это поле не видит -->
         <div class="hp" aria-hidden="true"><label for="f-site">Сайт</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="f"><label for="f-name">ФИО</label><input id="f-name" name="name" maxlength="120" autocomplete="name" placeholder="Иванов Иван Иванович" required><span class="err">Напишите фамилию, имя и отчество</span></div>
+        <div class="f"><label for="f-name">ФИО</label><input id="f-name" name="name" maxlength="120" autocomplete="name" placeholder="Иванов Иван Иванович" required><span class="err" id="name-err">Напишите фамилию, имя и отчество</span></div>
         <div class="f"><label for="f-phone">Телефон</label><input id="f-phone" name="phone" maxlength="30" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380" required><span class="err">Проверьте номер телефона</span></div>
         <div class="two">
-          <div class="f"><label for="f-city">Населённый пункт</label><input id="f-city" name="city" maxlength="120" autocomplete="address-level2" placeholder="Город или село" required><span class="err">Укажите населённый пункт</span></div>
-          <div class="f"><label for="f-branch">Отделение Новой почты</label><input id="f-branch" name="branch" inputmode="numeric" placeholder="№ 12" required><span class="err">Номер отделения</span></div>
+          <div class="f ac-f"><label for="f-city">Населённый пункт</label><input id="f-city" name="city" maxlength="120" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-city" placeholder="Начните вводить: Киев, Васильков" required><div class="ac" id="ac-city" role="listbox" aria-label="Населённые пункты" hidden></div><span class="err">Выберите населённый пункт из списка</span></div>
+          <div class="f ac-f"><label for="f-branch">Отделение или почтомат</label><input id="f-branch" name="branch" maxlength="200" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ac-branch" placeholder="Номер или улица" required><div class="ac" id="ac-branch" role="listbox" aria-label="Отделения Новой почты" hidden></div><span class="err">Выберите отделение из списка</span></div>
         </div>
         <div class="f"><label for="f-comment">Комментарий <span style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.7">— если нужно</span></label><input id="f-comment" name="comment" maxlength="300" placeholder="Пожелания к заказу"></div>
         <button class="btn" type="submit">Отправить заказ <span class="arrow" aria-hidden="true"></span></button>
@@ -602,6 +662,12 @@ form .btn{align-self:flex-start;margin-top:6px}
     </div>
   </section>
 </main>
+
+<!-- телефон: анкета заказа открывается окном, как в приложении -->
+<dialog class="buy" id="buy" aria-labelledby="buy-title">
+  <div class="buy-top"><div><b id="buy-title">Ваш заказ</b><span id="buy-sum"></span></div><button class="buy-x" type="button" id="buy-x" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div class="buy-body" id="buy-body"></div>
+</dialog>
 
 <footer class="foot">
   <div class="wrap">
@@ -643,9 +709,20 @@ form .btn{align-self:flex-start;margin-top:6px}
   /* размеры блоков считаем один раз (и при изменении страницы), а не на каждом кадре — без принудительной перекомпоновки */
   const G = { heroTop: 0, heroH: 1, bottle: 0, choose: 0 };
   const absTop = (el) => el.getBoundingClientRect().top + scrollY;
+  // место блока в потоке страницы, даже когда он «прилип» к верху экрана
+  const flowTop = (el) => {
+    const par = el.parentElement; let y = absTop(par);
+    for (const c of par.children) {
+      const cs = getComputedStyle(c); if (cs.position === 'absolute' || cs.position === 'fixed' || cs.display === 'none') continue;
+      y += parseFloat(cs.marginTop) || 0; if (c === el) return y; y += c.offsetHeight + (parseFloat(cs.marginBottom) || 0);
+    }
+    return absTop(el);
+  };
+  const stickies = [...document.querySelectorAll('main > .bottle, main > .scene-sec')];
   function measure() {
-    G.heroTop = absTop(hero); G.heroH = hero.offsetHeight; G.bottle = absTop(bottle); G.choose = absTop(chooseEl);
-    pars.forEach((p) => { const sec = p.parentElement; p._top = absTop(sec); p._h = sec.offsetHeight; });
+    G.heroTop = absTop(hero); G.heroH = hero.offsetHeight; G.bottle = flowTop(bottle); G.choose = flowTop(chooseEl);
+    pars.forEach((p) => { const sec = p.parentElement; p._top = flowTop(sec); p._h = sec.offsetHeight; });
+    const hs = stickies.map((x) => x.offsetHeight); stickies.forEach((x, i) => x.style.setProperty('--h', hs[i] + 'px'));
     onScroll(); if (typeof par === 'function') par();
   }
   /* шапка: молочная, когда второй блок доезжает до верха; кнопка прячется у выбора и формы */
@@ -686,7 +763,7 @@ form .btn{align-self:flex-start;margin-top:6px}
   const seqOn = document.documentElement.classList.contains('seq-on');
   const N = 72, frames = new Array(N);
   let cv, ctx, drawn = -1, started = false;
-  const load = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.onload = () => { frames[i] = im; res(); }; im.onerror = res; im.src = 'media/f/' + String(i + 1).padStart(3, '0') + '.webp'; });
+  const load = (i) => new Promise((res) => { const im = new Image(); im.decoding = 'async'; im.src = 'media/f/' + String(i + 1).padStart(3, '0') + '.webp'; im.decode().then(() => { frames[i] = im; res(); }, res); });
   function startHeavy() {
     if (started || reduce) return; started = true;
     if (seqOn) {
@@ -744,7 +821,7 @@ form .btn{align-self:flex-start;margin-top:6px}
   document.querySelectorAll('[data-go]').forEach((a) => a.addEventListener('click', (e) => {
     const el = document.getElementById(a.dataset.go); if (!el) return;
     e.preventDefault();
-    glideTo(el.getBoundingClientRect().top + scrollY);
+    glideTo(flowTop(el));
   }));
 
   /* появление блоков + мягкий параллакс фонов */
@@ -801,26 +878,125 @@ form .btn{align-self:flex-start;margin-top:6px}
 
   /* отправка: проверка → заказ сохраняется в базе (кабинет владельца) → номер заказа */
   const form = document.getElementById('form'), done = document.getElementById('done'), doneText = document.getElementById('done-text');
+  /* телефон: анкета переезжает в окно «Ваш заказ» (как мини-приложение), на компьютере стоит в блоке как раньше */
+  const buy = document.getElementById('buy'), buyBody = document.getElementById('buy-body'), formHome = form.parentElement, phoneQ = matchMedia('(max-width:640px)');
+  const buyVV = window.visualViewport;
+  const buyFit = () => { const on = buy.open && buyVV; buy.style.height = on ? buyVV.height + 'px' : ''; buy.style.transform = on && buyVV.offsetTop ? 'translateY(' + buyVV.offsetTop + 'px)' : ''; };
+  if (buyVV) { buyVV.addEventListener('resize', buyFit); buyVV.addEventListener('scroll', buyFit); }
+  const place = () => { if (phoneQ.matches) { if (form.parentElement !== buyBody) buyBody.append(form); } else { if (buy.open) buy.close(); if (form.parentElement !== formHome) formHome.append(form); } };
+  place(); phoneQ.addEventListener('change', place);
+  function closeBuy() { if (!buy.open) return; buy.close(); if (history.state && history.state.buy) history.back(); }
+  document.getElementById('buy-go').addEventListener('click', () => {
+    document.getElementById('buy-sum').textContent = names[kind] + ' × ' + qty + ' · ' + fmt(qty * PRICE);
+    done.classList.remove('show'); buy.showModal(); buyBody.scrollTop = 0; buyFit();
+    if (!(history.state && history.state.buy)) history.pushState({ buy: 1 }, '');
+  });
+  document.getElementById('buy-x').addEventListener('click', closeBuy);
+  buy.addEventListener('cancel', (e) => { e.preventDefault(); closeBuy(); });
+  addEventListener('popstate', () => { if (buy.open && !(history.state && history.state.buy)) buy.close(); });
   const sendErr = document.getElementById('send-err'), sendBtn = form.querySelector('button[type=submit]');
+  /* ФИО: 2–4 настоящих слова из букв; если ни одно не похоже на известное имя — просим проверить (второй раз пропускаем: имена бывают редкие) */
+  const NAMES = new Set("александр олександр алексей олексій андрей андрій анатолий анатолій антон аркадий аркадій артем артём артур богдан борис вадим валентин валерий валерій василий василь виктор віктор виталий віталій владимир володимир владислав вячеслав в'ячеслав геннадий геннадій георгий георгій юрій юрий глеб гліб григорий григорій давид данил данило даниил денис дмитрий дмитро евгений євген егор єгор елисей захар иван іван игорь ігор илья ілля кирилл кирило константин костянтин лев леонид леонід максим марк матвей матвій михаил михайло назар никита микита николай микола олег павел павло петр петро роман руслан святослав семен семён сергей сергій станислав станіслав степан тарас тимофей тимофій тимур федор федір филипп пилип эдуард едуард юлиан ярослав ян остап орест любомир мирослав зиновий зиновій всеволод нестор платон савелий савелій марат рустам рафаэль эльдар ельдар артемий артемій вениамин веніамін эрик ерік семен яков яків гордей гордій лука мирон демьян дем'ян ростислав богдан ефим юхим фома хома аким аким прохор игнат гнат марко мартин александра олександра алена альона алёна алина аліна алла анастасия анастасія ангелина ангеліна анна ганна антонина антоніна валентина валерия валерія вера віра вероника вероніка виктория вікторія галина дарья дарія дарина диана діана евгения євгенія евдокия екатерина катерина елена олена елизавета єлизавета жанна зинаида зінаїда зоя злата инна інна ирина ірина карина кира кіра клавдия клавдія кристина христина ксения ксенія лариса лидия лідія лилия лілія любовь любов людмила маргарита марина мария марія марьяна мар'яна милана мілана надежда надія наталья наталія наталя нина ніна оксана ольга олеся полина поліна раиса раїса светлана світлана софия софія соломия соломія таисия таїсія тамара татьяна тетяна ульяна уляна юлия юлія яна ярослава лиана ліана нелли неля снежана сніжана богдана мирослава василиса василина вікторина варвара варя ева єва эмилия емілія алиса аліса кира лада любава майя мая марта ника ніка оля таня катя лена маша даша настя саша женя дима вова коля миша паша петя рома сережа сергій ваня оксана леся лесь роксолана іванна иванна ірена устина христя ярина зоряна орися".split(' '));
+  const L = 'A-Za-zА-Яа-яЁёІіЇїЄєҐґ', WORD = new RegExp('^[' + L + ']+(?:[\'’ʼ-][' + L + ']+)*$');
+  const nameState = (x) => {
+    const w = x.trim().split(/\s+/).filter(Boolean);
+    if (w.length < 2 || w.length > 4) return 'bad';
+    for (const t of w) {
+      const bare = t.replace(/['’ʼ-]/g, '');
+      if (!WORD.test(t) || bare.length < 2 || /(.)\1\1/i.test(bare) || !/[аеёиоуыэюяіїєaeiouy]/i.test(bare) || (/[a-z]/i.test(bare) && /[а-яёіїєґ]/i.test(bare))) return 'bad';
+    }
+    return w.some((t) => NAMES.has(t.toLowerCase().replace(/[’ʼ]/g, "'"))) ? 'ok' : 'unknown';
+  };
+  let nameAgreed = '';
+  /* населённый пункт и отделение — из справочника Новой почты (их открытый API, без своего сервера) */
+  let cityRef = '', branchNo = '', npDown = false;
   const checks = {
-    name: (x) => x.trim().split(/\s+/).length >= 2,
+    name: (x) => { const st = nameState(x); return st === 'ok' || (st === 'unknown' && x.trim() === nameAgreed); },
     phone: (x) => /^\+?[\d ().-]+$/.test(x.trim()) && /^\d{10,15}$/.test(x.replace(/\D/g, '')),
-    city: (x) => x.trim().length >= 2,
-    branch: (x) => /^№?\s*\d{1,5}$/.test(x.trim()),
+    city: (x) => (npDown ? x.trim().length >= 2 : !!cityRef),
+    branch: (x) => (npDown ? /^№?\s*\d{1,5}$/.test(x.trim()) : !!branchNo),
   };
   form.addEventListener('input', (e) => { const f = e.target.closest('.f'); const ok = checks[e.target.name]; if (f && ok && f.classList.contains('bad') && ok(e.target.value)) { f.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); } });
+
+  const nameInp = form.elements.name, nameErr = document.getElementById('name-err');
+  nameInp.addEventListener('blur', () => { nameInp.value = nameInp.value.trim().replace(/\s+/g, ' ').replace(/(^|[\s-])(\S)/g, (m, a, b) => a + b.toUpperCase()); });
+  const NP = 'https://api.novaposhta.ua/v2.0/json/';
+  async function np(model, method, props) {
+    const res = await fetch(NP, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ apiKey: '', modelName: model, calledMethod: method, methodProperties: props }) });
+    const j = await res.json(); if (!j.success) throw new Error('np'); return j.data;
+  }
+  function combo(inp, box, load, pick) {
+    let items = [], act = -1, seq = 0, t = 0;
+    const show = (list, msg) => {
+      items = list; act = -1; box.replaceChildren(); inp.removeAttribute('aria-activedescendant');
+      if (msg) { const m = document.createElement('p'); m.textContent = msg; box.append(m); }
+      list.forEach((it, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.id = box.id + '-' + i; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1;
+        b.textContent = it.label; if (it.sub) { const sm = document.createElement('small'); sm.textContent = it.sub; b.append(sm); }
+        b.addEventListener('pointerdown', (e) => e.preventDefault()); b.addEventListener('click', () => choose(i)); box.append(b);
+      });
+      box.hidden = !list.length && !msg; inp.setAttribute('aria-expanded', String(!box.hidden));
+    };
+    const choose = (i) => { const it = items[i]; if (!it) return; pick(it); show([]); };
+    const run = async () => {
+      const my = ++seq;
+      try { const r = await load(inp.value.trim()); if (my !== seq) return; if (!r) { show([]); return; } show(r.list, r.msg || ''); }
+      catch (e) { if (my === seq) { npDown = true; show([]); } }
+    };
+    inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(run, 220); });
+    inp.addEventListener('focus', () => { if (box.hidden) run(); });
+    inp.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== inp) show([]); }, 180));
+    inp.addEventListener('keydown', (e) => {
+      if (box.hidden) return;
+      if (e.key === 'Escape') { e.preventDefault(); show([]); return; }
+      const n = items.length; if (!n) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + n) % n;
+        box.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', String(i === act)));
+        inp.setAttribute('aria-activedescendant', box.id + '-' + act); box.querySelector('[aria-selected=true]').scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && act >= 0) { e.preventDefault(); choose(act); }
+    });
+    return { show };
+  }
+  const cityInp = form.elements.city, branchInp = form.elements.branch;
+  const unbad = (inp) => { const f = inp.closest('.f'); f.classList.remove('bad'); inp.removeAttribute('aria-invalid'); };
+  const branchBox = combo(branchInp, document.getElementById('ac-branch'), async (q) => {
+    if (!cityRef) return npDown ? null : { list: [], msg: 'Сначала выберите населённый пункт из списка выше.' };
+    const props = { CityRef: cityRef, Limit: '80', Page: '1' }; if (q) props.FindByString = q;
+    // номер: точное отделение с этим номером первым, потом остальные совпадения
+    const parts = await Promise.all([np('AddressGeneral', 'getWarehouses', props), /^\d+$/.test(q) ? np('AddressGeneral', 'getWarehouses', { CityRef: cityRef, WarehouseId: q, Limit: '5', Page: '1' }) : []]);
+    const seen = new Set(); let d = [...parts[1], ...parts[0]].filter((w) => w.CategoryOfWarehouse !== 'DropOff' && !seen.has(w.Ref) && seen.add(w.Ref));
+    if (/^\d+$/.test(q)) d.sort((a, b) => (b.Number === q) - (a.Number === q) || b.Number.startsWith(q) - a.Number.startsWith(q) || a.Number - b.Number);
+    else d.sort((a, b) => a.Number - b.Number);
+    const list = d.map((w) => { const i = w.Description.indexOf(':'); return { label: i > 0 ? w.Description.slice(0, i) : w.Description, sub: i > 0 ? w.Description.slice(i + 1).trim() : '', full: w.Description, no: String(w.Number) }; });
+    return { list, msg: list.length ? (q ? '' : 'Введите номер или улицу, чтобы найти быстрее.') : 'Не нашли. Попробуйте номер отделения или улицу.' };
+  }, (it) => { branchInp.value = it.full; branchNo = it.no; unbad(branchInp); });
+  combo(cityInp, document.getElementById('ac-city'), async (q) => {
+    if (q.length < 2) return null;
+    const a = ((await np('Address', 'searchSettlements', { CityName: q, Limit: '20', Page: '1' }))[0] || {}).Addresses || [];
+    const list = a.filter((x) => +x.Warehouses > 0).map((x) => ({
+      label: (x.SettlementTypeCode ? x.SettlementTypeCode + ' ' : '') + x.MainDescription,
+      sub: [x.Region ? x.Region + ' ' + (x.RegionTypesCode || 'р-н') : '', x.Area ? x.Area + ' ' + (x.ParentRegionCode || 'обл.') : ''].filter(Boolean).join(', '),
+      full: x.Present, ref: x.DeliveryCity }));
+    return { list, msg: list.length ? '' : 'Не нашли. Проверьте название — например, Киев или Васильков.' };
+  }, (it) => { cityInp.value = it.full; cityRef = it.ref; branchInp.value = ''; branchNo = ''; branchBox.show([]); unbad(cityInp); branchInp.focus(); });
+  cityInp.addEventListener('input', () => { cityRef = ''; });
+  branchInp.addEventListener('input', () => { branchNo = ''; });
   document.getElementById('done-chat').addEventListener('click', () => window.NalyvkaChat.open());
   let sending = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
     let firstBad = null;
+    const ns = nameState(nameInp.value);
+    nameErr.textContent = ns === 'unknown' ? 'Не нашли такого имени. Проверьте: фамилия, имя и отчество настоящими словами. Если всё верно — нажмите ещё раз.' : 'Напишите фамилию, имя и отчество, например: Шевченко Иван Петрович';
     for (const [k, ok] of Object.entries(checks)) {
       const inp = form.elements[k], good = ok(inp.value);
       inp.closest('.f').classList.toggle('bad', !good);
       if (good) inp.removeAttribute('aria-invalid'); else inp.setAttribute('aria-invalid', 'true');
       if (!good && !firstBad) firstBad = inp;
     }
+    if (ns === 'unknown') nameAgreed = nameInp.value.trim();
     if (firstBad) { firstBad.focus(); return; }
     if (form.elements.website.value) { done.classList.add('show'); return; } // бот заполнил ловушку — ничего не отправляем
     const val = (k) => form.elements[k].value.trim();
@@ -828,13 +1004,13 @@ form .btn{align-self:flex-start;margin-top:6px}
     const label = sendBtn.firstChild.textContent; sendBtn.firstChild.textContent = 'Отправляем… ';
     try {
       // chat.js сохраняет заказ и сразу открывает чат с заказом и реквизитами
-      const d = await window.NalyvkaChat.order({ p_bottle: kind, p_qty: qty, p_name: val('name'), p_phone: val('phone'), p_city: val('city'), p_branch: val('branch').replace(/^№\s*/, ''), p_comment: val('comment') || null });
+      const d = await window.NalyvkaChat.order({ p_bottle: kind, p_qty: qty, p_name: val('name'), p_phone: val('phone'), p_city: val('city'), p_branch: branchNo || val('branch').replace(/^№\s*/, ''), p_comment: val('comment') || null });
       doneText.textContent = 'Заказ №' + d.id + ' принят: ' + names[kind].toLowerCase() + ', ' + qty + ' шт., ' + fmt(qty * PRICE) + '. Оплата и ответы продавца — в чате.';
-      done.classList.add('show');
+      done.classList.add('show'); if (buy.open) buy.close();
       // события для аналитики (сработают, когда GA4 / Meta Pixel будут подключены)
       if (window.gtag) gtag('event', 'generate_lead', { value: qty * PRICE, currency: 'UAH' });
       if (window.fbq) fbq('track', 'Lead', { value: qty * PRICE, currency: 'UAH' });
-      form.querySelectorAll('input').forEach((i) => { i.value = ''; });
+      form.querySelectorAll('input').forEach((i) => { i.value = ''; }); cityRef = ''; branchNo = ''; nameAgreed = '';
     } catch (err) {
       sendErr.textContent = err.message === 'invalid' ? 'Проверьте данные в форме: что-то заполнено с ошибкой.' : err.message === 'busy' ? 'Сейчас слишком много заказов. Попробуйте через несколько минут.' : 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.';
       sendErr.hidden = false;
