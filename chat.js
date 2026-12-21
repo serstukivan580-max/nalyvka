@@ -46,8 +46,7 @@
 .ch-send svg{width:22px;height:22px}
 .ch .ch-c{border-top:1px solid var(--line);flex-wrap:wrap;background:#e9dcc6}
 .ch-c label{width:100%;font-size:16px;line-height:1.4;font-weight:600}
-.ch-p{padding:0 16px calc(12px + env(safe-area-inset-bottom));font-size:14px;line-height:1.4}
-.ch-p a{color:var(--wine);text-underline-offset:2px}
+.ch .ch-f{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 @media (max-width:640px){
   .ch{left:0;right:0;top:0;bottom:auto;width:auto;height:100vh;height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top);background:var(--milk)}
   .ch-lock{overflow:hidden}
@@ -64,8 +63,7 @@
   box.innerHTML = '<div class="ch-top"><div><b>Чат с продавцом</b><span>Ответ продавца появится здесь</span></div><button class="ch-x" type="button" aria-label="Закрыть чат">' + X + '</button></div>' +
     '<div class="ch-log" role="log" aria-live="polite" tabindex="0" aria-label="Переписка"></div>' +
     '<form class="ch-c" hidden><label for="ch-contact">Телефон или Telegram, чтобы продавец нашёл вас, если вы закроете сайт</label><input id="ch-contact" maxlength="100" autocomplete="tel" placeholder="+380 или @имя"><button class="ch-send" aria-label="Отправить контакт">' + SEND + '</button></form>' +
-    '<form class="ch-f"><button class="ch-att" type="button" aria-label="Прикрепить скриншот" title="Прикрепить скриншот" hidden>' + CLIP + '</button><input class="ch-file" type="file" accept="image/*" hidden><textarea rows="1" maxlength="1000" aria-label="Ваше сообщение" placeholder="Ваше сообщение"></textarea><button class="ch-send" aria-label="Отправить сообщение">' + SEND + '</button></form>' +
-    '<p class="ch-p">Переписка с продавцом сохраняется. <a href="privacy.html">Политика конфиденциальности</a></p>';
+    '<form class="ch-f"><button class="ch-att" type="button" aria-label="Прикрепить скриншот" title="Прикрепить скриншот" hidden>' + CLIP + '</button><input class="ch-file" type="file" accept="image/*" hidden><textarea rows="1" maxlength="1000" aria-label="Ваше сообщение" placeholder="Ваше сообщение"></textarea><button class="ch-send" aria-label="Отправить сообщение">' + SEND + '</button></form>';
   document.body.append(box);
 
   const $ = (s) => box.querySelector(s);

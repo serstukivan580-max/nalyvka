@@ -652,7 +652,6 @@ form .btn{align-self:flex-start;margin-top:6px}
         <div class="f"><label for="f-comment">Комментарий <span style="text-transform:none;letter-spacing:0;font-weight:600;opacity:.7">— если нужно</span></label><input id="f-comment" name="comment" maxlength="300" placeholder="Пожелания к заказу"></div>
         <button class="btn" type="submit">Отправить заказ <span class="arrow" aria-hidden="true"></span></button>
         <p class="note">Доставка Новой почтой. После отправки откроется чат: там будут ваш заказ и реквизиты для оплаты.</p>
-        <p class="consent">Нажимая «Отправить заказ», вы соглашаетесь с <a href="privacy.html">политикой конфиденциальности</a> и <a href="oferta.html">условиями заказа</a>.</p>
         <p class="send-err" id="send-err" role="alert" hidden></p>
         <div class="done" id="done" role="status">
           <p id="done-text">Заказ принят.</p>
@@ -672,15 +671,9 @@ form .btn{align-self:flex-start;margin-top:6px}
 <footer class="foot">
   <div class="wrap">
     <span>18+ · Чрезмерное употребление алкоголя вредит вашему здоровью</span>
-    <a href="privacy.html">Политика конфиденциальности</a>
-    <a href="oferta.html">Условия заказа</a>
   </div>
 </footer>
 
-<dialog class="doc" id="doc" aria-label="Документ">
-  <button class="doc-x" type="button" aria-label="Закрыть">×</button>
-  <div class="in" tabindex="0"></div>
-</dialog>
 
 <dialog class="age" id="age" aria-labelledby="age-title">
   <div class="box">
@@ -1019,19 +1012,6 @@ form .btn{align-self:flex-start;margin-top:6px}
     }
   });
 
-  /* политика и условия открываются поверх страницы: покупатель не уходит с сайта и не теряет форму */
-  const doc = document.getElementById('doc'), docBody = doc.querySelector('.in');
-  document.addEventListener('click', async (e) => {
-    const a = e.target.closest('a[href="privacy.html"],a[href="oferta.html"]');
-    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    try {
-      const r = await fetch(a.getAttribute('href')); if (!r.ok) throw 0;
-      const m = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main');
-      docBody.replaceChildren(...m.childNodes); if (!doc.open) doc.showModal(); docBody.scrollTop = 0;
-    } catch (_) { location.href = a.href; }
-  });
-  doc.addEventListener('click', (e) => { if (e.target === doc || e.target.closest('.doc-x')) doc.close(); });
 
   /* 18+ */
   const age = document.getElementById('age');
