@@ -221,7 +221,8 @@ form .btn{align-self:flex-start;margin-top:6px}
 .foot .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:calc(24px + env(safe-area-inset-bottom));font-size:16px;font-weight:600;color:var(--wine);flex-wrap:wrap}
 .foot a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .foot a:hover{text-decoration:underline}
-.foot .owner{color:var(--ink);opacity:.7}
+.foot .owner{min-height:48px;padding:0 22px;border:1.5px solid var(--wine);border-radius:999px;font-weight:700;transition:background-color .2s,color .2s}
+.foot .owner:hover{background:var(--wine);color:var(--milk);text-decoration:none}
 /* подтверждение 18+ */
 .age{border:0;padding:0;background:transparent;width:min(520px,calc(100vw - 32px))}
 .age::backdrop{background:rgba(20,10,11,.72);backdrop-filter:blur(6px)}
@@ -364,7 +365,8 @@ form .btn{align-self:flex-start;margin-top:6px}
   .js .bottle h2{translate:0 20px}
   .js .spec picture{translate:0 30px;scale:none}
   .js .notes li>*{translate:none;transition-delay:calc(var(--d) * .5 + .3s)}
-  .foot .wrap{flex-direction:column;align-items:flex-start;gap:0;font-size:15px}
+  .foot .wrap{flex-direction:column;align-items:flex-start;gap:14px;font-size:15px}
+  .foot .owner{width:100%;justify-content:center}
   .age::backdrop{backdrop-filter:none;background:rgba(20,10,11,.82)}
 }
 /* ТЕЛЕФОН: каждый блок — один экран, без выезжающих анимаций (они дёргали блоки при прокрутке) */
@@ -674,6 +676,7 @@ form .btn{align-self:flex-start;margin-top:6px}
 <footer class="foot">
   <div class="wrap">
     <span>18+ · Чрезмерное употребление алкоголя вредит вашему здоровью</span>
+    <a class="owner" href="owner.html" rel="nofollow">Кабинет продавца</a>
   </div>
 </footer>
 

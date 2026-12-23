@@ -40,9 +40,9 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .btn.small{min-height:44px;padding:0 18px;font-size:13.5px}
 
 /* вход */
-.login{min-height:100svh;display:grid;place-items:center;padding:24px}
+.login{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px}
 .login form{width:min(440px,100%);background:var(--card);border-radius:28px;padding:clamp(28px,6vw,48px);box-shadow:0 30px 70px rgba(20,10,11,.14);text-align:center}
-.login .script{font:400 84px/1 var(--script);color:var(--wine)}
+.login .script{font:400 clamp(58px,19vw,84px)/1 var(--script);color:var(--wine)}
 .login h1{margin-top:6px;font:italic 400 30px/1.2 var(--serif)}
 .login label{display:block;margin-top:28px;text-align:left;font:700 13.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--wine)}
 .login input[type=password],.login input[type=text]{width:100%;margin-top:10px;border:0;border-bottom:1.5px solid var(--line);background:transparent;padding:10px 0;font:500 28px/1.2 var(--sans);letter-spacing:.12em;text-align:center;border-radius:0}
