@@ -46,36 +46,42 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     if (o.status === 'paid') return b('done', 'Отправлен Новой почтой', 'ok') + b('new', 'Вернуть', 'line small');
     return b('new', 'Вернуть в новые', 'line small');
   }
+  // перерисовываем только то, что изменилось: список не мигает и кнопка не пропадает из-под пальца
+  const put = (id, html) => { const el = $(id); if (el._html !== html) { el._html = html; el.innerHTML = html; } };
   function render(fresh = new Set()) {
     const n = orders.filter((o) => o.status === 'new');
     $('s-new').textContent = n.length;
-    $('s-paid').textContent = orders.filter((o) => o.status === 'paid').length;
+    const toShip = orders.filter((o) => o.status === 'paid').length;
+    $('s-paid').textContent = toShip;
+    for (const [id, k] of [['f-new', n.length], ['f-paid', toShip]]) { $(id).hidden = !k; $(id).textContent = k; }
     $('s-sum').textContent = fmt(n.reduce((a, o) => a + o.total, 0));
     title(); talkOrders();
     $('o-n2').hidden = !n.length; $('o-n2').textContent = n.length;
+    $('list').dataset.f = filter;
     const list = filter === 'all' ? orders : orders.filter((o) => o.status === filter);
     if (!list.length) {
-      $('list').innerHTML = '<div class="empty">' + (filter === 'new' ? 'Новых заказов пока нет. Страница обновляется сама.' : 'Здесь пока пусто.') + '</div>';
+      put('list', '<div class="empty">' + (filter === 'new' ? 'Новых заказов пока нет. Страница обновляется сама.' : 'Здесь пока пусто.') + '</div>');
       return;
     }
-    $('list').innerHTML = list.map((o) => {
+    put('list', list.map((o) => {
       const tel = o.phone.replace(/[^\d+]/g, '');
       const acts = actions(o) + (o.chat_id ? '<button class="btn line small" data-talk="' + o.chat_id + '">Открыть чат</button>' : '');
       return '<article class="card ' + o.status + (fresh.has(o.id) ? ' fresh' : '') + '">' +
         '<div class="head"><span class="no">№' + o.id + '</span><span class="when">' + esc(when(o.created_at)) + '</span><span class="badge">' + ST[o.status] + '</span></div>' +
-        '<p class="what">' + esc(NAMES[o.bottle] || o.bottle) + ' × ' + o.qty + ' — <b>' + sum(o.total) + '</b></p>' +
+        '<p class="what">' + esc(NAMES[o.bottle] || o.bottle) + ' × ' + o.qty + ' <span class="dash">— </span><b>' + sum(o.total) + '</b></p>' +
         '<div class="grid">' +
           '<div><span>ФИО</span><p>' + esc(o.name) + '</p></div>' +
           '<div><span>Телефон</span><p><a href="tel:' + esc(tel) + '">' + esc(o.phone) + '</a><button class="copy" type="button" data-copy="' + esc(o.phone) + '">копировать</button></p></div>' +
           '<div><span>Населённый пункт</span><p>' + esc(o.city) + '</p></div>' +
           '<div><span>Новая почта</span><p>Отделение №' + esc(o.branch) + '</p></div>' +
         '</div>' +
+        (o.status === 'paid' ? '<button class="copy all only-ph" type="button" data-copy="' + esc([o.name, o.phone, o.city, 'Новая почта №' + o.branch].join('\n')) + '">Скопировать данные для посылки</button>' : '') +
         (o.comment ? '<p class="comment">' + esc(o.comment) + '</p>' : '') +
         (o.status === 'new' && o.proof ? '<p class="comment"><b>Покупатель прислал скриншот оплаты.</b> Проверьте, что деньги пришли.</p>' : '') +
         (o.ttn ? '<p class="comment">Накладная: <b>' + esc(o.ttn) + '</b></p>' : '') +
         (o.done_at ? '<p class="when" style="margin-top:10px">Отправлен ' + esc(when(o.done_at)) + '</p>' : '') +
         '<div class="acts">' + acts + '</div></article>';
-    }).join('');
+    }).join(''));
   }
 
   /* сообщения покупателей из чата на сайте */
@@ -97,8 +103,8 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
   }
   function renderChats() {
     const n = unreadAll(); for (const x of ['c-n', 'c-n2']) { $(x).hidden = !n; $(x).textContent = n; } title();
-    $('people').innerHTML = chats.length ? chats.map((c) => '<button class="person" type="button" data-c="' + c.id + '" aria-current="' + (c.id === cur) + '"><b>' + esc(chatName(c)) + (c.unread ? '<i>' + c.unread + '</i>' : '') + '</b><span>' + (c.last_own ? 'Вы: ' : '') + esc(c.last) + '</span><small>' + esc(when(c.last_at)) + '</small></button>').join('')
-      : '<div class="empty">Сообщений пока нет. Они появятся, когда покупатель напишет в чат на сайте.</div>';
+    put('people', chats.length ? chats.map((c) => '<button class="person" type="button" data-c="' + c.id + '" aria-current="' + (c.id === cur) + '"><b>' + esc(chatName(c)) + (c.unread ? '<i>' + c.unread + '</i>' : '') + '</b><span>' + (c.last_own ? 'Вы: ' : '') + esc(c.last) + '</span><small>' + esc(when(c.last_at)) + '</small></button>').join('')
+      : '<div class="empty">Сообщений пока нет. Они появятся, когда покупатель напишет в чат на сайте.</div>');
     const c = chats.find((x) => x.id === cur); if (c) $('t-name').textContent = chatName(c);
   }
   async function loadTalk() {
@@ -130,15 +136,16 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
   function talkOrders() {
     const list = cur ? orders.filter((o) => o.chat_id === cur && (o.status === 'new' || o.status === 'paid')) : [];
     $('t-orders').hidden = !list.length;
-    $('t-orders').innerHTML = list.map((o) => '<div><p><b>№' + o.id + ' · ' + sum(o.total) + '</b> ' + ST[o.status] + '</p><div class="acts">' + actions(o) + '</div></div>').join('');
+    put('t-orders', list.map((o) => '<div><p><b>№' + o.id + ' · ' + sum(o.total) + '</b> ' + ST[o.status] + '</p><div class="acts">' + actions(o) + '</div></div>').join(''));
   }
   function openTalk(id) {
-    if (id !== cur) { $('t-text').value = ''; $('msgs').innerHTML = ''; curSig = ''; }
+    if (id !== cur) { $('t-text').value = ''; grow(); $('msgs').innerHTML = ''; curSig = ''; }
     cur = id; const on = !!id;
     $('v-chats').classList.toggle('open', on); $('pickone').hidden = on;
     ['t-head', 'msgs', 't-form'].forEach((x) => { $(x).hidden = !on; });
     document.documentElement.classList.toggle('in-talk', on && phone.matches); fit();
     renderChats(); talkOrders(); if (on) loadTalk();
+    else if (from !== null) { const y = from; from = null; show('orders'); scrollTo(0, y); } // чат открыли из заказа — возвращаемся к нему
   }
   $('people').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) goTalk(+b.dataset.c); });
   $('t-back').addEventListener('click', () => backTalk());
@@ -150,7 +157,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     try {
       const d = await rpc('owner_chat_send', { p_code: code, p_chat: id, p_text: t });
       if (!d.ok) throw new Error(d.error);
-      if (cur === id) $('t-text').value = '';
+      if (cur === id) { $('t-text').value = ''; grow(); }
       await loadChats();
     } catch (_) { toast('Ответ не отправился, попробуйте ещё раз'); }
     b.disabled = false;
@@ -165,9 +172,19 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
 
   /* телефон: переписка на весь экран, системная кнопка «назад» её закрывает, клавиатура не закрывает поле ответа */
   const phone = matchMedia('(max-width:640px)'), vv = window.visualViewport, talkEl = document.querySelector('.talk');
-  const fit = () => { const on = phone.matches && cur && vv; talkEl.style.height = on ? vv.height + 'px' : ''; talkEl.style.bottom = on ? 'auto' : ''; talkEl.style.transform = on && vv.offsetTop ? 'translateY(' + vv.offsetTop + 'px)' : ''; if (on) $('msgs').scrollTop = $('msgs').scrollHeight; };
+  let from = null, lastH = 0;
+  history.scrollRestoration = 'manual'; // место в списке после «назад» возвращаем сами
+  const fit = () => { const on = phone.matches && cur && vv; talkEl.style.height = on ? vv.height + 'px' : ''; talkEl.style.bottom = on ? 'auto' : ''; talkEl.style.transform = on && vv.offsetTop ? 'translateY(' + vv.offsetTop + 'px)' : ''; if (on && vv.height !== lastH) $('msgs').scrollTop = $('msgs').scrollHeight; lastH = on ? vv.height : 0; };
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); }
-  phone.addEventListener('change', fit);
+  phone.addEventListener('change', () => { fit(); grow(); });
+  // поле ответа растёт вместе с текстом; пока пишут, заказы над перепиской не занимают место
+  function grow() { const t = $('t-text'); t.rows = phone.matches ? 1 : 2; t.style.height = ''; if (phone.matches && t.value) t.style.height = Math.min(t.scrollHeight + 3, 140) + 'px'; }
+  grow();
+  $('t-text').addEventListener('input', grow);
+  $('t-text').addEventListener('focus', () => { if (phone.matches) { talkEl.classList.add('typing'); $('msgs').scrollTop = $('msgs').scrollHeight; } });
+  $('t-text').addEventListener('blur', () => talkEl.classList.remove('typing'));
+  $('t-form').querySelector('button').addEventListener('mousedown', (e) => { if (phone.matches) e.preventDefault(); }); // клавиатура не прячется после отправки
+  $('eye').addEventListener('click', () => { const on = $('code').type === 'password'; $('code').type = on ? 'text' : 'password'; $('eye').setAttribute('aria-pressed', on); $('eye').textContent = on ? 'Скрыть код' : 'Показать код'; });
   function goTalk(id) { if (phone.matches && !cur && id) history.pushState({ talk: 1 }, ''); openTalk(id); }
   function backTalk() { if (history.state && history.state.talk) history.back(); else openTalk(null); }
   addEventListener('popstate', () => { if (cur) openTalk(null); });
@@ -186,9 +203,9 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     });
   }
   async function onAct(e) {
-    const t = e.target.closest('[data-talk]'); if (t) { show('chats'); goTalk(+t.dataset.talk); return; }
+    const t = e.target.closest('[data-talk]'); if (t) { const y = scrollY; show('chats'); goTalk(+t.dataset.talk); from = phone.matches ? y : null; return; }
     const c = e.target.closest('[data-copy]');
-    if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast('Номер скопирован'); } catch (_) {} return; }
+    if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); toast(c.classList.contains('all') ? 'Данные скопированы' : 'Номер скопирован'); } catch (_) {} return; }
     const b = e.target.closest('[data-s]'); if (!b) return;
     const s = b.dataset.s; let ttn = null;
     if (s === 'done') { ttn = await askTtn(b.dataset.id); if (ttn === null) return; }
@@ -220,6 +237,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
   });
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
     filter = t.dataset.f; document.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-pressed', x === t)); render();
+    if (phone.matches) { t.scrollIntoView({ inline: 'center', block: 'nearest' }); scrollTo(0, 0); }
   }));
   $('refresh').addEventListener('click', async () => { const r = await load(); loadChats(); if (r === true) toast('Обновлено'); });
 
@@ -228,7 +246,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
     clearInterval(timer); timer = setInterval(() => { if (!document.hidden) load(true); }, 30000); chatLoop();
   }
   function leave(msg) {
-    clearInterval(timer); clearTimeout(chatTimer); openTalk(null); chats = []; firstChats = true; $('people').innerHTML = ''; show('orders'); store.clear(); code = null; orders = []; details = ''; pics.clear(); seen = new Set(); firstLoad = true;
+    clearInterval(timer); clearTimeout(chatTimer); openTalk(null); chats = []; firstChats = true; put('people', ''); put('list', ''); show('orders'); store.clear(); code = null; orders = []; details = ''; pics.clear(); seen = new Set(); firstLoad = true;
     $('app').hidden = true; $('login').hidden = false; $('login-err').textContent = msg || ''; $('code').value = ''; $('code').focus();
   }
   $('logout').addEventListener('click', () => leave());
