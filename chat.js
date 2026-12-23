@@ -28,7 +28,7 @@
 .ch-log button.line{background:transparent;color:var(--wine)}
 .ch-log button:disabled{opacity:.5}
 .ch-pay{align-self:stretch;background:#fbf6ee;border:1.5px solid var(--wine);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-.ch-pay b{font:800 30px/1 var(--sans);letter-spacing:-.02em;color:var(--wine)}
+.ch-pay b{font:800 27px/1.1 var(--sans);letter-spacing:-.02em;color:var(--wine)}
 .ch-pay .d{font-size:19px;line-height:1.4;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
 .ch-pay p{font-size:16px;line-height:1.45}
 .ch-pay button{align-self:stretch}
@@ -89,7 +89,7 @@
     bubble('Здравствуйте! Здесь можно задать вопрос продавцу. Чтобы купить наливку, заполните форму: заказ и реквизиты для оплаты появятся в этом чате.', false);
     action('Выбрать бутылку', () => { close(); const l = document.querySelector('[data-go="choose"]'); if (l) l.click(); });
   }
-  const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₴';
+  const money = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ') + ' ₴' + (n > 0 && n % 777 === 0 ? ' = ' + n / 777 * 17 + ' USDT' : '');
 
   // карточка с реквизитами: сайт показывает её сам сразу после заказа
   function payCard(m) {

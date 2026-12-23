@@ -3,11 +3,11 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
 (() => {
   const API = 'https://igvjouhmdtecbwtjdnqq.supabase.co/rest/v1/rpc/';
   const KEY = 'sb_publishable_X4lm7LCX5fnpnQOPwSEUAA_E2LhunHJ';
-  const PRICE = 1200;
   const NAMES = { dark: 'Чёрная этикетка', light: 'Светлая этикетка' };
   const ST = { new: 'Ждёт оплаты', paid: 'Оплачен', done: 'Отправлен', cancelled: 'Отменён' };
   const $ = (id) => document.getElementById(id);
   const fmt = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₴';
+  const sum = (n) => fmt(n) + (n > 0 && n % 777 === 0 ? ' = ' + n / 777 * 17 + ' USDT' : ''); // 777 ₴ = 17 USDT; старые заказы — только в гривнах
   const when = (iso) => new Date(iso).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Kyiv' });
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = { get: () => { try { return sessionStorage.getItem('ownerCode') || localStorage.getItem('ownerCode'); } catch (_) { return null; } },
@@ -63,7 +63,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
       const acts = actions(o) + (o.chat_id ? '<button class="btn line small" data-talk="' + o.chat_id + '">Открыть чат</button>' : '');
       return '<article class="card ' + o.status + (fresh.has(o.id) ? ' fresh' : '') + '">' +
         '<div class="head"><span class="no">№' + o.id + '</span><span class="when">' + esc(when(o.created_at)) + '</span><span class="badge">' + ST[o.status] + '</span></div>' +
-        '<p class="what">' + esc(NAMES[o.bottle] || o.bottle) + ' × ' + o.qty + ' — <b>' + fmt(o.total) + '</b></p>' +
+        '<p class="what">' + esc(NAMES[o.bottle] || o.bottle) + ' × ' + o.qty + ' — <b>' + sum(o.total) + '</b></p>' +
         '<div class="grid">' +
           '<div><span>ФИО</span><p>' + esc(o.name) + '</p></div>' +
           '<div><span>Телефон</span><p><a href="tel:' + esc(tel) + '">' + esc(o.phone) + '</a><button class="copy" type="button" data-copy="' + esc(o.phone) + '">копировать</button></p></div>' +
@@ -130,7 +130,7 @@ if (self !== top) { document.documentElement.hidden = true; throw new Error('fra
   function talkOrders() {
     const list = cur ? orders.filter((o) => o.chat_id === cur && (o.status === 'new' || o.status === 'paid')) : [];
     $('t-orders').hidden = !list.length;
-    $('t-orders').innerHTML = list.map((o) => '<div><p><b>№' + o.id + ' · ' + fmt(o.total) + '</b> ' + ST[o.status] + '</p><div class="acts">' + actions(o) + '</div></div>').join('');
+    $('t-orders').innerHTML = list.map((o) => '<div><p><b>№' + o.id + ' · ' + sum(o.total) + '</b> ' + ST[o.status] + '</p><div class="acts">' + actions(o) + '</div></div>').join('');
   }
   function openTalk(id) {
     if (id !== cur) { $('t-text').value = ''; $('msgs').innerHTML = ''; curSig = ''; }
